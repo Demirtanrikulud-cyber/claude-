@@ -1,0 +1,19 @@
+{
+  "name": "meal-day",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mobile-first day-of-meals planner that hits a calorie target, with AI-curated meals",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.mjs",
+    "test:live": "node scripts/live-test.mjs",
+    "build:foods": "node scripts/build-foods.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

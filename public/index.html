@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meal Day">
+<title>Meal Day</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view" tabindex="-1"></main>
+<form id="chat" autocomplete="off">
+  <label class="sr" for="chat-input">Ask for a change</label>
+  <input id="chat-input" maxlength="500" enterkeyhint="send" placeholder="Try “make lunch bigger”">
+  <button class="btn primary" type="submit">Send</button>
+</form>
+<nav id="tabs" aria-label="Main">
+  <button data-tab="today">Today</button><button data-tab="shopping">Shopping</button><button data-tab="saved">Saved</button><button data-tab="settings">Settings</button>
+</nav>
+<dialog id="sheet"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
