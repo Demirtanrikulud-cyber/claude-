@@ -15,7 +15,7 @@ const CACHE = 'mealday-${version.digest('hex').slice(0, 12)}';
 const FILES = ${JSON.stringify(['./', ...files])};
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('mealday-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
-self.addEventListener('fetch', (e) => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true })).then((r) => r ?? fetch(e.request))); });
+self.addEventListener('fetch', (e) => { if (e.request.method === 'GET' && new URL(e.request.url).origin === location.origin) e.respondWith(caches.open(CACHE).then((c) => c.match(e.request, { ignoreSearch: true }).then((r) => r ?? fetch(e.request).then((n) => { if (n.ok) c.put(e.request, n.clone()); return n; })))); });
 `);
 fs.writeFileSync(`${out}/.nojekyll`, '');
 console.log(`Built ${out}/ (${files.length} files)`);
