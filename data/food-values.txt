@@ -1,0 +1,143 @@
+# Copied from the official files on 2026-12-22. Per 100g: code | kcal | protein | carbs | fat | fibre | description in the source
+# USDA: FoodData Central, SR Legacy (April 2018), fdc.nal.usda.gov. Carbs include fibre.
+# CoFID: McCance and Widdowson's Composition of Foods Integrated Dataset 2021, gov.uk (Open Government Licence). Carbs exclude fibre.
+USDA 01001|717|0.85|0.06|81.11|0|Butter, salted
+USDA 01009|403|22.87|3.37|33.31|0|Cheese, cheddar (Includes foods for USDA's Food Distribution Program)
+USDA 01017|350|6.15|5.52|34.44|0|Cheese, cream
+USDA 01019|265|14.21|3.88|21.49|0|Cheese, feta
+USDA 01026|299|22.17|2.4|22.14|0|Cheese, mozzarella, whole milk
+USDA 01033|392|35.75|3.22|25|0|Cheese, parmesan, hard
+USDA 01053|340|2.84|2.84|36.08|0|Cream, fluid, heavy whipping
+USDA 01056|198|2.44|4.63|19.35|0|Cream, sour, cultured
+USDA 01077|61|3.15|4.8|3.25|0|Milk, whole, 3.25% milkfat, with added vitamin D
+USDA 01123|143|12.56|0.72|9.51|0|Egg, whole, raw, fresh
+USDA 01293|97|9|3.98|5|0|Yogurt, Greek, plain, whole milk
+USDA 02009|282|13.46|49.7|14.28|34.8|Spices, chili powder
+USDA 02014|375|17.81|44.24|22.27|10.5|Spices, cumin seed
+USDA 02015|325|14.29|55.83|14.01|53.2|Spices, curry powder
+USDA 02028|282|14.14|53.99|12.89|34.9|Spices, paprika
+USDA 02044|23|3.15|2.65|0.64|1.6|Basil, fresh
+USDA 02046|60|3.74|5.83|3.34|4|Mustard, prepared, yellow
+USDA 02069|88|0.49|17.03|0||Vinegar, balsamic
+USDA 04053|884|0|0|100|0|Oil, olive, salad or cooking
+USDA 04058|884|0|0|100|0|Oil, sesame, salad or cooking
+USDA 04582|884|0|0|100|0|Oil, canola
+USDA 05062|120|22.5|0|2.62|0|Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw
+USDA 05091|221|16.52|0.25|16.61|0|Chicken, broilers or fryers, thigh, meat and skin, raw
+USDA 05096|121|19.66|0|4.12|0|Chicken, broilers or fryers, dark meat, thigh, meat only, raw
+USDA 05219|114|23.66|0.14|1.48|0|Turkey, whole, breast, meat only, raw
+USDA 05332|143|17.44|0.04|8.1|0|Chicken, ground, raw
+USDA 06008|7|1.14|0.04|0.22|0|Soup, beef broth or bouillon canned, ready-to-serve
+USDA 06150|172|0.82|40.77|0.63|0.9|Sauce, barbecue
+USDA 06164|29|1.52|6.64|0.17|1.9|Sauce, salsa, ready-to-serve
+USDA 06175|220|3.31|44.08|3.39|2.8|Sauce, hoisin, ready-to-serve
+USDA 06194|6|0.64|0.44|0.21|0|Soup, chicken broth, ready-to-serve
+USDA 06626|418|9.83|10.09|37.6|1.8|Sauce, pesto, ready-to-serve, refrigerated
+USDA 06631|93|1.93|19.16|0.93|2.2|Sauce, hot chile, sriracha
+USDA 06971|77|0|19.17|0|0|Sauce, worcestershire
+USDA 08120|379|13.15|67.7|6.52|10.1|Cereals, oats, regular and quick, not fortified, dry
+USDA 09003|52|0.26|13.81|0.17|2.4|Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)
+USDA 09037|160|2|8.53|14.66|6.7|Avocados, raw, all commercial varieties
+USDA 09040|89|1.09|22.84|0.33|2.6|Bananas, raw
+USDA 09152|22|0.35|6.9|0.24|0.3|Lemon juice, raw
+USDA 09160|25|0.42|8.42|0.07|0.4|Lime juice, raw
+USDA 09302|52|1.2|11.94|0.65|6.5|Raspberries, raw
+USDA 09316|32|0.67|7.68|0.3|2|Strawberries, raw
+USDA 10060|109|20.95|0|2.17|0|Pork, fresh, loin, tenderloin, separable lean only, raw
+USDA 10062|155|21.55|0|6.94|0|Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, raw
+USDA 10972|218|17.99|0.44|16|0|Pork, ground, 84% lean / 16% fat, raw
+USDA 11011|20|2.2|3.88|0.12|2.1|Asparagus, raw
+USDA 11052|31|1.83|6.97|0.22|2.7|Beans, snap, green, raw
+USDA 11090|34|2.82|6.64|0.37|2.6|Broccoli, raw
+USDA 11098|43|3.38|8.95|0.3|3.8|Brussels sprouts, raw
+USDA 11109|25|1.28|5.8|0.1|2.5|Cabbage, raw
+USDA 11116|13|1.5|2.18|0.2|1|Cabbage, chinese (pak-choi), raw
+USDA 11124|41|0.93|9.58|0.24|2.8|Carrots, raw
+USDA 11135|25|1.92|4.97|0.28|2|Cauliflower, raw
+USDA 11143|14|0.69|2.97|0.17|1.6|Celery, raw
+USDA 11165|23|2.13|3.67|0.52|2.8|Coriander (cilantro) leaves, raw
+USDA 11172|67|2.29|14.34|1.22|2|Corn, sweet, yellow, canned, whole kernel, drained solids
+USDA 11205|15|0.65|3.63|0.11|0.5|Cucumber, with peel, raw
+USDA 11209|25|0.98|5.88|0.18|3|Eggplant, raw
+USDA 11215|149|6.36|33.06|0.5|2.1|Garlic, raw
+USDA 11216|80|1.82|17.77|0.75|2|Ginger root, raw
+USDA 11233|35|2.92|4.42|1.49|4.1|Kale, raw
+USDA 11246|61|1.5|14.15|0.3|1.8|Leeks, (bulb and lower leaf-portion), raw
+USDA 11251|17|1.23|3.29|0.3|2.1|Lettuce, cos or romaine, raw
+USDA 11260|22|3.09|3.26|0.34|1|Mushrooms, white, raw
+USDA 11282|40|1.1|9.34|0.1|1.7|Onions, raw
+USDA 11291|32|1.83|7.34|0.19|2.6|Onions, spring or scallions (includes tops and bulb), raw
+USDA 11297|36|2.97|6.33|0.79|3.3|Parsley, fresh
+USDA 11298|75|1.2|17.99|0.3|4.9|Parsnips, raw
+USDA 11312|77|5.22|13.62|0.4|4.5|Peas, green, frozen, unprepared (Includes foods for USDA's Food Distribution Program)
+USDA 11333|20|0.86|4.64|0.17|1.7|Peppers, sweet, green, raw
+USDA 11352|77|2.05|17.49|0.09|2.1|Potatoes, flesh and skin, raw
+USDA 11402|147|2.24|24.81|4.66|1.9|Potatoes, french fried, all types, salt added in processing, frozen, unprepared
+USDA 11457|23|2.86|3.63|0.39|2.2|Spinach, raw
+USDA 11477|17|1.21|3.11|0.32|1|Squash, summer, zucchini, includes skin, raw
+USDA 11485|45|1|11.69|0.1|2|Squash, winter, butternut, raw
+USDA 11507|86|1.57|20.12|0.05|3|Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)
+USDA 11529|18|0.88|3.89|0.2|1.2|Tomatoes, red, ripe, raw, year round average
+USDA 11531|16|0.79|3.47|0.25|1.9|Tomatoes, red, ripe, canned, packed in tomato juice
+USDA 11546|82|4.32|18.91|0.47|4.1|Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+USDA 11547|38|1.65|8.98|0.21|1.9|Tomato products, canned, puree, without salt added
+USDA 11819|40|1.87|8.81|0.44|1.5|Peppers, hot chili, red, raw
+USDA 11821|26|0.99|6.03|0.3|2.1|Peppers, sweet, red, raw
+USDA 11959|25|2.58|3.65|0.66|1.6|Arugula, raw
+USDA 12061|579|21.15|21.55|49.93|12.5|Nuts, almonds
+USDA 12087|553|18.22|30.19|43.85|3.3|Nuts, cashew nuts, raw
+USDA 12155|654|15.23|13.71|65.21|6.7|Nuts, walnuts, english
+USDA 13929|201|20.3|0|12.71|0|Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, raw
+USDA 15015|82|17.81|0|0.67|0|Fish, cod, Atlantic, raw
+USDA 15121|86|19.44|0|0.96|0|Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)
+USDA 15149|71|13.61|0.91|1.01|0|Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)
+USDA 15236|208|20.42|0|13.42|0|Fish, salmon, Atlantic, farmed, raw
+USDA 16018|91|6.03|16.55|0.29|6.9|Beans, black turtle, mature seeds, canned
+USDA 16029|84|5.22|14.5|0.6|4.3|Beans, kidney, all types, mature seeds, canned
+USDA 16098|598|22.21|22.31|51.36|5|Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)
+USDA 16123|53|8.14|4.93|0.57|0.8|Soy sauce made from soy and wheat (shoyu)
+USDA 16144|358|23.91|63.1|2.17|10.8|Lentils, pink or red, raw
+USDA 16358|139|7.05|22.53|2.77|6.4|Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids
+USDA 17059|134|20.21|0|5.28|0|Lamb, cubed for stew or kabob (leg and shoulder), separable lean only, trimmed to 1/4" fat, raw
+USDA 17072|206|18.64|0.13|14.52|0|Lamb, New Zealand, imported, leg chop/steak, bone-in, separable lean and fat, raw
+USDA 17353|255|17.14|0|20.71||Lamb, Australian, ground,  85% lean / 15% fat, raw
+USDA 18029|272|10.75|51.88|2.42|2.2|Bread, french or vienna (includes sourdough)
+USDA 18079|395|13.35|71.98|5.3|4.5|Bread, crumbs, dry, grated, plain
+USDA 18350|279|9.77|50.12|3.91|1.8|Rolls, hamburger or hotdog, plain
+USDA 19106|396|0|98.9|0|0.1|Candies, gumdrops, starch jelly pieces
+USDA 19165|228|19.6|57.9|13.7|37|Cocoa, dry powder, unsweetened
+USDA 19296|304|0.3|82.4|0|0.2|Honey
+USDA 19297|278|0.37|68.86|0.07|1.1|Jams and preserves
+USDA 19335|387|0|99.98|0|0|Sugars, granulated
+USDA 19904|598|7.79|45.9|42.63|10.9|Chocolate, dark, 70-85% cacao solids
+USDA 20012|342|12.29|75.87|1.33|12.5|Bulgur, dry
+USDA 20027|381|0.26|91.27|0.05|0.9|Cornstarch
+USDA 20028|376|12.76|77.43|0.64|5|Couscous, dry
+USDA 20035|368|14.12|64.16|6.07|7|Quinoa, uncooked
+USDA 20036|367|7.54|76.25|3.2|3.6|Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+USDA 20124|352|13.87|73.37|2.93|9.2|Pasta, whole-wheat, dry (Includes foods for USDA's Food Distribution Program)
+USDA 20133|364|5.95|80.18|0.56|1.6|Rice noodles, dry
+USDA 20420|371|13.04|74.67|1.51|3.2|Pasta, dry, unenriched
+USDA 20444|365|7.13|79.95|0.66|1.3|Rice, white, long-grain, regular, raw, unenriched
+USDA 20481|364|10.33|76.31|0.98|2.7|Wheat flour, white, all-purpose, unenriched
+USDA 23093|128|21.75|0.16|4.48|0|Beef, chuck for stew, separable lean and fat, all grades, raw
+USDA 23340|171|22.19|0|9.16|0|Beef, loin, top loin steak, boneless, lip off, separable lean and fat, trimmed to 0" fat, choice, raw
+USDA 23557|137|21.41|0|5|0|Beef, ground, 95% lean meat / 5% fat, raw
+USDA 23562|176|20|0|10|0|Beef, ground, 90% lean meat / 10% fat, raw
+USDA 23572|254|17.17|0|20|0|Beef, ground, 80% lean meat / 20% fat, raw
+CoFID 19-510|309|11.9|9.6|25.0||Sausages, pork, raw
+CoFID 19-497|215|16.5|0.0|16.5||Bacon rashers, back, raw
+CoFID 19-016|276|15.8|0.0|23.6||Bacon rashers, streaky, raw
+CoFID 19-516|395|24.0|2.4|32.2||Chorizo
+CoFID 19-496|107|18.4|1.0|3.3||Ham
+CoFID 13-556|307|6.8|10.5|26.7||Houmous
+CoFID 17-724|407|4.4|65.2|16.1||Gravy instant granules
+CoFID 11-1145|236|8.7|48.7|2.1||Bread, white, average
+CoFID 11-981|217|9.4|42.0|2.5||Bread, wholemeal, average
+CoFID 11-973|285|7.8|50.2|7.3||Bread, naan, retail
+CoFID 11-974|255|9.1|55.1|1.3||Bread, pitta, white
+CoFID 11-925|285|7.8|53.9|5.7||Tortilla, wheat, soft
+CoFID 17-709|115|1.6|28.6|0.1||Tomato ketchup
+CoFID 17-654|686|1.1|2.4|74.8||Mayonnaise, standard, retail
+CoFID 14-889|169|1.1|3.3|16.9||Coconut milk, retail
+CoFID 11-719|338|12.0|72.6|2.0||Noodles, egg, dried, raw

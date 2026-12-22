@@ -33,11 +33,16 @@ Settings, ratings, favourites and the current plan stay in your browser's localS
 
 ## Food data
 
-All 142 foods use USDA National Nutrient Database SR28 values. Each entry records its NDB number, USDA description and whether the weight is raw, dry, cooked or ready to eat. The values came from a third-party copy of SR28 (npm `fda-nutrient-database` 1.0.2), and haven't been compared with the USDA website or UK CoFID.
+142 foods, per 100g, copied from the official files on 22 December 2026. Each entry records its source, food code and whether the weight is raw, dry, cooked or ready to eat.
 
-These five use the closest USDA food because there was no true UK match, so they're marked unverified in the app: **pork sausages, back bacon, chorizo, beef gravy granules, chilli jam**. Check the packet.
+- **USDA SR Legacy (April 2018)** for 126 foods. Carbs include fibre.
+- **UK CoFID 2021** for 16 foods that differ in the UK: sausages, bacon, chorizo, ham, breads, naan, pitta, wraps, egg noodles, hummus, mayonnaise, ketchup, coconut milk and gravy granules. Carbs exclude fibre.
 
-To rebuild after editing `data/food-spec.txt`: `npm run build:foods -- <folder with ABBREV.txt and FOOD_DES.txt>`.
+**Chilli jam is unverified.** Neither source lists it, so it uses USDA's general jam value. Check your jar.
+
+To change a food, edit `data/food-spec.txt` (portions, allergens, tags) or `data/food-values.txt` (nutrition), then run `npm run build:foods`.
+
+The interface uses the Barlow typeface (SIL Open Font License, `public/fonts/LICENSE.txt`).
 
 ## Limits
 

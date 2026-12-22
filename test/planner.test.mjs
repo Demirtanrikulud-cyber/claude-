@@ -79,7 +79,7 @@ test('every built-in recipe passes the same checks as an AI meal', () => {
 test('food data: sourced, complete and flagged where unverified', () => {
   assert.ok(FOODS.length >= 100);
   for (const f of FOODS) {
-    assert.match(f.source, /^USDA SR28, NDB \d{5}: .+/); assert.ok(f.state);
+    assert.match(f.source, /^(USDA SR Legacy 2018, NDB \d{5}|UK CoFID 2021, code \d{2}-\d+): .+/); assert.ok(f.state);
     assert.ok(f.verified || f.flag);
     for (const k of ['kcal', 'protein', 'carbs', 'fat']) assert.ok(Number.isFinite(f[k]) && f[k] >= 0);
     for (const a of f.allergens) assert.ok(E.ALLERGENS[a], `${f.id}: ${a}`);

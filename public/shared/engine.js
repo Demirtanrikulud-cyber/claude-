@@ -418,7 +418,7 @@ export function planDay(settings, ctx = {}) {
       const c = list[Math.floor(rng() * list.length)];
       if (isRepeat(c.meal, meals)) score -= 1000;
       if (settings.eggs === 'occasionally' && c.meal.items.some((i) => i.id === 'eggs')) score -= meals.some((m) => m.items.some((i) => i.id === 'eggs')) ? 1000 : 1;
-      if (lead(c.meal) && meals.some((m) => lead(m) === lead(c.meal))) score -= 1;
+      if (lead(c.meal) && meals.some((m) => lead(m) === lead(c.meal))) score -= 4;
       meals.push(c.meal); score += c.pref + rng() * 3;
     }
     if (settings.protein) score -= Math.max(0, 1 - (keptProtein + totals(meals.flatMap((m) => m.items)).protein) / settings.protein) * 40;

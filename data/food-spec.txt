@@ -1,151 +1,151 @@
-# id | UK name | USDA SR28 NDB no | must-match regex on USDA description | state | swap group | min g | max g | step g | allergens | tags | extras (key=value;...)
+# id | UK name | source and food code (values are in data/food-values.txt) | state | swap group | min g | max g | step g | allergens | tags | extras (key=value;...)
 # extras: cook=minimum minutes to cook safely/properly, meat=safety class, aka=other words used in recipe text, unit=name of whole unit,
-#         proxy=why the USDA value is only a stand-in (makes the food "unverified"), has=foods hidden inside it, note=info
+#         proxy=why the value is only a stand-in (makes the food "unverified"), has=foods hidden inside it, note=info
 ## Meat, poultry, fish
-chicken_breast|Chicken breast, skinless|05062|BRST.*SKINLESS.*RAW|raw|poultry|80|350|5||chicken,poultry,meat|cook=15;meat=poultry;aka=chicken breast,chicken
-chicken_thigh|Chicken thighs, skinless boneless|05096|THIGH.*MEAT ONLY.*RAW|raw|poultry|80|350|5||chicken,poultry,meat|cook=20;meat=poultry;aka=chicken thighs,chicken
-chicken_thigh_skin|Chicken thighs, skin on (boneless weight)|05091|THIGH.*SKN.*RAW|raw|poultry_skin|80|300|5||chicken,poultry,meat|cook=35;meat=poultry;aka=chicken thighs,chicken
-turkey_breast|Turkey breast, skinless|05219|TURKEY.*BREAST.*MEAT ONLY,RAW|raw|poultry|80|350|5||turkey,poultry,meat|cook=15;meat=poultry;aka=turkey breast,turkey
-chicken_mince|Chicken mince|05332|CHICKEN,GROUND,RAW|raw|mince|80|300|5||chicken,poultry,meat|cook=15;meat=mince;aka=chicken mince,minced chicken
-beef_mince_5|Beef mince, 5% fat|23557|GROUND.*5% FAT.*RAW|raw|mince|80|350|5||beef,red meat,meat|cook=15;meat=mince;aka=beef mince,minced beef,mince
-beef_mince_10|Beef mince, 10% fat|23562|GROUND.*10% FAT.*RAW|raw|mince|80|350|5||beef,red meat,meat|cook=15;meat=mince;aka=beef mince,minced beef,mince
-beef_mince_20|Beef mince, 20% fat|23572|GROUND.*20% FAT.*RAW|raw|mince|80|300|5||beef,red meat,meat|cook=15;meat=mince;aka=beef mince,minced beef,mince
-sirloin_steak|Sirloin steak, trimmed|23340|TOP LOIN STK.*0" F.*RAW|raw|steak|100|350|5||beef,red meat,meat,steak|cook=10;meat=beef;aka=sirloin steak,sirloin,steak
-rump_steak|Rump steak|13929|TOP SIRLOIN,STEAK.*RAW|raw|steak|100|350|5||beef,red meat,meat,steak|cook=10;meat=beef;aka=rump steak,rump,steak
-stewing_beef|Diced stewing beef|23093|CHUCK FOR STEW.*RAW|raw|stew|100|350|5||beef,red meat,meat|cook=120;meat=beef;aka=stewing beef,diced beef,braising steak
-lamb_mince|Lamb mince, 15-20% fat|17353|LAMB.*GROUND.*15% FAT.*RAW|raw|mince|80|300|5||lamb,red meat,meat|cook=15;meat=mince;aka=lamb mince,minced lamb,mince
-lamb_leg_steak|Lamb leg steak|17072|LAMB.*LEG CHOP/STEAK.*LN & FAT,RAW|raw|steak|100|300|5||lamb,red meat,meat|cook=12;meat=lamb;aka=lamb steak,lamb leg steak,lamb
-lamb_stewing|Diced lamb, lean|17059|LAMB.*CUBED FOR STEW.*RAW|raw|stew|100|350|5||lamb,red meat,meat|cook=90;meat=lamb;aka=diced lamb,lamb
-pork_tenderloin|Pork tenderloin (fillet)|10060|PORK.*TENDERLOIN.*LN ONLY.*RAW|raw|pork|80|300|5||pork,meat|cook=20;meat=pork;aka=pork fillet,pork tenderloin,pork
-pork_loin_steak|Pork loin steak|10062|TOP LOIN \(CHOPS\),BNLESS,LN & FAT,RAW|raw|pork|80|300|5||pork,meat|cook=15;meat=pork;aka=pork steak,pork loin,pork chop,pork
-pork_mince|Pork mince|10972|PORK,GROUND,84.*RAW|raw|mince|80|300|5||pork,meat|cook=15;meat=mince;aka=pork mince,minced pork,mince
-pork_sausages|Pork sausages|07063|PORK SAUSAGE.*UNPREP|raw|sausage|80|240|5|gluten,sulphites|pork,meat|cook=25;meat=mince;aka=pork sausages,sausage;proxy=USDA fresh pork sausage; UK sausages contain rusk so carbs are higher and values vary by brand
-back_bacon|Back bacon|10130|CANADIAN BACON,UNPREP|raw|bacon|30|150|5||pork,meat|cook=10;meat=pork;aka=back bacon,bacon;proxy=USDA Canadian bacon (trimmed loin); UK back bacon with its fat rim is higher in fat and kcal
-streaky_bacon|Streaky bacon|10123|CURED,BACON,UNPREP|raw|bacon|20|100|5||pork,meat|cook=10;meat=pork;aka=streaky bacon,bacon
-chorizo|Chorizo, cured|07019|CHORIZO|ready to eat|chorizo|20|100|5|milk|pork,beef,meat|cook=5;aka=chorizo;proxy=USDA pork-and-beef chorizo; Spanish-style chorizo sold in the UK varies by brand
-ham|Cooked ham, sliced|07029|HAM,SLICED,REG|cooked|coldmeat|40|150|5||pork,meat|aka=ham
-salmon|Salmon fillet, farmed|15236|SALMON,ATLANTIC,FARMED,RAW|raw|fish|80|280|5|fish|fish,salmon|cook=12;meat=fish;aka=salmon fillet,salmon
-cod|Cod fillet|15015|COD,ATLANTIC,RAW|raw|fish|100|350|5|fish|fish,cod,white fish|cook=12;meat=fish;aka=cod fillet,cod
-tuna_tin|Tinned tuna in water, drained|15121|TUNA,LT,CND IN H2O|ready to eat|tinfish|60|220|5|fish|fish,tuna|aka=tinned tuna,tuna
-prawns|King prawns|15149|SHRIMP.*RAW|raw|prawns|80|300|5|crustaceans|shellfish,seafood,prawn,prawns|cook=8;meat=shellfish;aka=king prawns,prawn
-eggs|Egg|01123|EGG,WHL,RAW,FRSH|raw|egg|50|200|50|eggs|egg,eggs|cook=5;meat=egg;unit=egg;aka=egg;note=Counted as 50g edible weight per medium-large egg
+chicken_breast|Chicken breast, skinless|USDA 05062|raw|poultry|80|350|5||chicken,poultry,meat|cook=15;meat=poultry;aka=chicken breast,chicken
+chicken_thigh|Chicken thighs, skinless boneless|USDA 05096|raw|poultry|80|350|5||chicken,poultry,meat|cook=20;meat=poultry;aka=chicken thighs,chicken
+chicken_thigh_skin|Chicken thighs, skin on (boneless weight)|USDA 05091|raw|poultry_skin|80|300|5||chicken,poultry,meat|cook=35;meat=poultry;aka=chicken thighs,chicken
+turkey_breast|Turkey breast, skinless|USDA 05219|raw|poultry|80|350|5||turkey,poultry,meat|cook=15;meat=poultry;aka=turkey breast,turkey
+chicken_mince|Chicken mince|USDA 05332|raw|mince|80|300|5||chicken,poultry,meat|cook=15;meat=mince;aka=chicken mince,minced chicken
+beef_mince_5|Beef mince, 5% fat|USDA 23557|raw|mince|80|350|5||beef,red meat,meat|cook=15;meat=mince;aka=beef mince,minced beef,mince
+beef_mince_10|Beef mince, 10% fat|USDA 23562|raw|mince|80|350|5||beef,red meat,meat|cook=15;meat=mince;aka=beef mince,minced beef,mince
+beef_mince_20|Beef mince, 20% fat|USDA 23572|raw|mince|80|300|5||beef,red meat,meat|cook=15;meat=mince;aka=beef mince,minced beef,mince
+sirloin_steak|Sirloin steak, trimmed|USDA 23340|raw|steak|100|350|5||beef,red meat,meat,steak|cook=10;meat=beef;aka=sirloin steak,sirloin,steak
+rump_steak|Rump steak|USDA 13929|raw|steak|100|350|5||beef,red meat,meat,steak|cook=10;meat=beef;aka=rump steak,rump,steak
+stewing_beef|Diced stewing beef|USDA 23093|raw|stew|100|350|5||beef,red meat,meat|cook=120;meat=beef;aka=stewing beef,diced beef,braising steak
+lamb_mince|Lamb mince, 15-20% fat|USDA 17353|raw|mince|80|300|5||lamb,red meat,meat|cook=15;meat=mince;aka=lamb mince,minced lamb,mince
+lamb_leg_steak|Lamb leg steak|USDA 17072|raw|steak|100|300|5||lamb,red meat,meat|cook=12;meat=lamb;aka=lamb steak,lamb leg steak,lamb
+lamb_stewing|Diced lamb, lean|USDA 17059|raw|stew|100|350|5||lamb,red meat,meat|cook=90;meat=lamb;aka=diced lamb,lamb
+pork_tenderloin|Pork tenderloin (fillet)|USDA 10060|raw|pork|80|300|5||pork,meat|cook=20;meat=pork;aka=pork fillet,pork tenderloin,pork
+pork_loin_steak|Pork loin steak|USDA 10062|raw|pork|80|300|5||pork,meat|cook=15;meat=pork;aka=pork steak,pork loin,pork chop,pork
+pork_mince|Pork mince|USDA 10972|raw|mince|80|300|5||pork,meat|cook=15;meat=mince;aka=pork mince,minced pork,mince
+pork_sausages|Pork sausages|CoFID 19-510|raw|sausage|80|240|5|gluten,sulphites|pork,meat|cook=25;meat=mince;aka=pork sausages,sausage
+back_bacon|Back bacon|CoFID 19-497|raw|bacon|30|150|5||pork,meat|cook=10;meat=pork;aka=back bacon,bacon
+streaky_bacon|Streaky bacon|CoFID 19-016|raw|bacon|20|100|5||pork,meat|cook=10;meat=pork;aka=streaky bacon,bacon
+chorizo|Chorizo, cured|CoFID 19-516|ready to eat|chorizo|20|100|5|milk|pork,beef,meat|cook=5;aka=chorizo
+ham|Cooked ham, sliced|CoFID 19-496|cooked|coldmeat|40|150|5||pork,meat|aka=ham
+salmon|Salmon fillet, farmed|USDA 15236|raw|fish|80|280|5|fish|fish,salmon|cook=12;meat=fish;aka=salmon fillet,salmon
+cod|Cod fillet|USDA 15015|raw|fish|100|350|5|fish|fish,cod,white fish|cook=12;meat=fish;aka=cod fillet,cod
+tuna_tin|Tinned tuna in water, drained|USDA 15121|ready to eat|tinfish|60|220|5|fish|fish,tuna|aka=tinned tuna,tuna
+prawns|King prawns|USDA 15149|raw|prawns|80|300|5|crustaceans|shellfish,seafood,prawn,prawns|cook=8;meat=shellfish;aka=king prawns,prawn
+eggs|Egg|USDA 01123|raw|egg|50|200|50|eggs|egg,eggs|cook=5;meat=egg;unit=egg;aka=egg;note=Counted as 50g edible weight per medium-large egg
 ## Grains, bread, potatoes
-white_rice|Long-grain white rice|20444|RICE,WHITE,LONG-GRAIN,REG,RAW|dry|rice|40|180|5||rice,grain|cook=15;aka=white rice,rice
-brown_rice|Brown rice|20036|RICE,BROWN,LONG-GRAIN,RAW|dry|rice|40|180|5||rice,grain|cook=30;aka=brown rice,rice
-pasta|Dried pasta|20420|PASTA,DRY,UNENR|dry|pasta|50|200|5|gluten|pasta,wheat,grain|cook=12;aka=dried pasta,pasta,spaghetti,penne,rigatoni,tagliatelle,macaroni
-wholewheat_pasta|Wholewheat pasta|20124|PASTA,WHOLE-WHEAT,DRY|dry|pasta|50|200|5|gluten|pasta,wheat,grain|cook=12;aka=wholewheat pasta,pasta,spaghetti,penne
-egg_noodles|Dried egg noodles|20409|NOODLES,EGG,DRY|dry|noodles|50|180|5|gluten,eggs|noodles,wheat,grain|cook=6;aka=egg noodles,noodles;has=egg
-rice_noodles|Dried rice noodles|20133|RICE NOODLES,DRY|dry|noodles|50|180|5||noodles,rice,grain|cook=6;aka=rice noodles,noodles
-couscous|Couscous|20028|COUSCOUS,DRY|dry|quickgrain|40|160|5|gluten|couscous,wheat,grain|cook=8;aka=couscous
-bulgur|Bulgur wheat|20012|BULGUR,DRY|dry|quickgrain|40|160|5|gluten|bulgur,wheat,grain|cook=15;aka=bulgur wheat,bulgur
-quinoa|Quinoa|20035|QUINOA,UNCKD|dry|quickgrain|40|160|5||quinoa,grain|cook=18;aka=quinoa
-oats|Porridge oats|08120|OATS,REG & QUICK.*DRY|dry|oats|30|120|5|gluten|oats,grain|aka=porridge oats,oats;note=Oats are treated as containing gluten because UK oats are often cross-contaminated
-potatoes|Potatoes, skin on|11352|POTATOES,FLESH & SKN,RAW|raw|potato|100|600|10||potato,potatoes|cook=20;aka=potatoes
-sweet_potato|Sweet potato|11507|SWEET POTATO,RAW|raw|potato|100|500|10||sweet potato,sweet potatoes|cook=20;aka=sweet potato
-oven_chips|Frozen oven chips|11402|FRENCH FR.*FRZ,UNPREP|frozen|chips|100|350|5||potato,potatoes,chips|cook=20;aka=oven chips,chips
-white_bread|White bread|18069|BREAD,WHITE,COMMLY PREP|ready to eat|bread|40|160|40|gluten,soya|bread,wheat|unit=slice;aka=white bread,bread
-wholemeal_bread|Wholemeal bread|18075|BREAD,WHOLE-WHEAT,COMM|ready to eat|bread|40|160|40|gluten,soya|bread,wheat|unit=slice;aka=wholemeal bread,bread
-ciabatta|Crusty white roll / baguette|18029|BREAD, ?FRENCH|ready to eat|roll|50|160|5|gluten|bread,wheat|aka=crusty bread,crusty roll,baguette,bread roll
-burger_bun|Burger bun|18350|ROLLS,HAMBURGER.*PLN|ready to eat|bun|60|120|60|gluten,milk,soya|bread,wheat|unit=bun;aka=burger bun,bun;note=Treated as containing milk: many UK buns do
-pitta|White pitta bread|18413|PITA,WHITE,UNENR|ready to eat|flatbread|60|180|60|gluten|bread,wheat|unit=pitta;aka=pitta bread,pitta
-naan|Plain naan bread|28307|NAAN,PLN|ready to eat|flatbread|65|130|65|gluten,milk|bread,wheat|unit=half naan;aka=naan bread,naan;has=yoghurt
-tortilla_wrap|Flour tortilla wrap|18364|TORTILLAS.*FLR,REFR|ready to eat|flatbread|60|180|60|gluten|bread,wheat,wrap|unit=wrap;aka=tortilla wrap,tortilla,wrap
-breadcrumbs|Dried breadcrumbs|18079|BREAD CRUMBS,DRY,GRATED,PLN|dry|crumbs|10|60|5|gluten|bread,wheat|aka=breadcrumbs
-plain_flour|Plain flour|20481|WHEAT FLR,WHITE.*UNENR|dry|flour|5|60|5|gluten|flour,wheat|cook=5;aka=plain flour,flour
-cornflour|Cornflour|20027|CORNSTARCH|dry|flour|5|30|5||cornflour|cook=3;aka=cornflour
+white_rice|Long-grain white rice|USDA 20444|dry|rice|40|180|5||rice,grain|cook=15;aka=white rice,rice
+brown_rice|Brown rice|USDA 20036|dry|rice|40|180|5||rice,grain|cook=30;aka=brown rice,rice
+pasta|Dried pasta|USDA 20420|dry|pasta|50|200|5|gluten|pasta,wheat,grain|cook=12;aka=dried pasta,pasta,spaghetti,penne,rigatoni,tagliatelle,macaroni
+wholewheat_pasta|Wholewheat pasta|USDA 20124|dry|pasta|50|200|5|gluten|pasta,wheat,grain|cook=12;aka=wholewheat pasta,pasta,spaghetti,penne
+egg_noodles|Dried egg noodles|CoFID 11-719|dry|noodles|50|180|5|gluten,eggs|noodles,wheat,grain|cook=6;aka=egg noodles,noodles;has=egg
+rice_noodles|Dried rice noodles|USDA 20133|dry|noodles|50|180|5||noodles,rice,grain|cook=6;aka=rice noodles,noodles
+couscous|Couscous|USDA 20028|dry|quickgrain|40|160|5|gluten|couscous,wheat,grain|cook=8;aka=couscous
+bulgur|Bulgur wheat|USDA 20012|dry|quickgrain|40|160|5|gluten|bulgur,wheat,grain|cook=15;aka=bulgur wheat,bulgur
+quinoa|Quinoa|USDA 20035|dry|quickgrain|40|160|5||quinoa,grain|cook=18;aka=quinoa
+oats|Porridge oats|USDA 08120|dry|oats|30|120|5|gluten|oats,grain|aka=porridge oats,oats;note=Oats are treated as containing gluten because UK oats are often cross-contaminated
+potatoes|Potatoes, skin on|USDA 11352|raw|potato|100|600|10||potato,potatoes|cook=20;aka=potatoes
+sweet_potato|Sweet potato|USDA 11507|raw|potato|100|500|10||sweet potato,sweet potatoes|cook=20;aka=sweet potato
+oven_chips|Frozen oven chips|USDA 11402|frozen|chips|100|350|5||potato,potatoes,chips|cook=20;aka=oven chips,chips
+white_bread|White bread|CoFID 11-1145|ready to eat|bread|40|160|40|gluten,soya|bread,wheat|unit=slice;aka=white bread,bread
+wholemeal_bread|Wholemeal bread|CoFID 11-981|ready to eat|bread|40|160|40|gluten,soya|bread,wheat|unit=slice;aka=wholemeal bread,bread
+ciabatta|Crusty white roll / baguette|USDA 18029|ready to eat|roll|50|160|5|gluten|bread,wheat|aka=crusty bread,crusty roll,baguette,bread roll
+burger_bun|Burger bun|USDA 18350|ready to eat|bun|60|120|60|gluten,milk,soya|bread,wheat|unit=bun;aka=burger bun,bun;note=Treated as containing milk: many UK buns do
+pitta|White pitta bread|CoFID 11-974|ready to eat|flatbread|60|180|60|gluten|bread,wheat|unit=pitta;aka=pitta bread,pitta
+naan|Plain naan bread|CoFID 11-973|ready to eat|flatbread|65|130|65|gluten,milk|bread,wheat|unit=half naan;aka=naan bread,naan;has=yoghurt
+tortilla_wrap|Flour tortilla wrap|CoFID 11-925|ready to eat|flatbread|60|180|60|gluten|bread,wheat,wrap|unit=wrap;aka=tortilla wrap,tortilla,wrap
+breadcrumbs|Dried breadcrumbs|USDA 18079|dry|crumbs|10|60|5|gluten|bread,wheat|aka=breadcrumbs
+plain_flour|Plain flour|USDA 20481|dry|flour|5|60|5|gluten|flour,wheat|cook=5;aka=plain flour,flour
+cornflour|Cornflour|USDA 20027|dry|flour|5|30|5||cornflour|cook=3;aka=cornflour
 ## Vegetables and fruit
-onion|Onion|11282|ONIONS,RAW|raw|onion|20|200|5||onion,onions|aka=onion
-red_onion|Red onion|11282|ONIONS,RAW|raw|onion|20|200|5||onion,onions|aka=red onion;note=USDA lists one value for all raw onions
-spring_onion|Spring onions|11291|ONIONS,SPRING|raw|onion|10|80|5||onion,onions,spring onion|aka=spring onions
-leek|Leek|11246|LEEKS.*RAW|raw|onion|30|200|5||leek,leeks|cook=8;aka=leek
-garlic|Garlic|11215|GARLIC,RAW|raw|aromatic|5|20|5||garlic|aka=garlic
-ginger|Fresh ginger|11216|GINGER ROOT,RAW|raw|aromatic|5|30|5||ginger|aka=fresh ginger,ginger
-red_chilli|Red chilli|11819|HOT CHILI,RED,RAW|raw|aromatic|5|30|5||chilli,chillies|aka=red chilli
-red_pepper|Red pepper|11821|PEPPERS,SWT,RED,RAW|raw|softveg|30|250|5||pepper,peppers,sweet pepper|aka=red pepper
-green_pepper|Green pepper|11333|PEPPERS,SWT,GRN,RAW|raw|softveg|30|250|5||pepper,peppers,sweet pepper|aka=green pepper
-courgette|Courgette|11477|ZUCCHINI,INCL SKN,RAW|raw|softveg|30|250|5||courgette,courgettes|aka=courgette
-aubergine|Aubergine|11209|EGGPLANT,RAW|raw|softveg|50|300|5||aubergine,aubergines|cook=15;aka=aubergine
-mushrooms|Mushrooms|11260|MUSHROOMS,WHITE,RAW|raw|softveg|30|250|5||mushroom,mushrooms|aka=mushrooms
-tomatoes|Fresh tomatoes|11529|TOMATOES,RED,RIPE,RAW,YEAR|raw|saladveg|30|300|5||tomato,tomatoes|aka=fresh tomatoes,cherry tomatoes
-cucumber|Cucumber|11205|CUCUMBER,WITH PEEL|raw|saladveg|30|200|5||cucumber|aka=cucumber
-lettuce|Romaine lettuce|11251|LETTUCE,COS|raw|leaf|20|150|5||lettuce,salad|aka=romaine lettuce,lettuce
-rocket|Rocket|11959|ARUGULA|raw|leaf|10|80|5||rocket,salad|aka=rocket
-spinach|Spinach|11457|SPINACH,RAW|raw|leaf|30|200|5||spinach|aka=spinach
-kale|Kale|11233|KALE,RAW|raw|greens|30|200|5||kale|cook=5;aka=kale
-cabbage|Cabbage|11109|CABBAGE,RAW|raw|greens|30|250|5||cabbage|aka=cabbage
-pak_choi|Pak choi|11116|PAK-CHOI\),RAW|raw|greens|30|250|5||pak choi|aka=pak choi
-broccoli|Broccoli|11090|BROCCOLI,RAW|raw|greens|50|300|5||broccoli|cook=5;aka=broccoli
-cauliflower|Cauliflower|11135|CAULIFLOWER,RAW|raw|greens|50|300|5||cauliflower|cook=8;aka=cauliflower
-brussels_sprouts|Brussels sprouts|11098|BRUSSELS SPROUTS,RAW|raw|greens|50|250|5||sprouts,brussels sprouts|cook=10;aka=brussels sprouts
-asparagus|Asparagus|11011|ASPARAGUS,RAW|raw|greens|40|200|5||asparagus|cook=4;aka=asparagus
-carrots|Carrots|11124|CARROTS,RAW|raw|rootveg|30|250|5||carrot,carrots|aka=carrots
-parsnip|Parsnip|11298|PARSNIPS,RAW|raw|rootveg|50|250|5||parsnip,parsnips|cook=20;aka=parsnips
-butternut_squash|Butternut squash|11485|BUTTERNUT,RAW|raw|rootveg|50|350|5||squash,butternut squash|cook=25;aka=butternut squash,squash
-celery|Celery|11143|CELERY,RAW|raw|onion|20|150|5|celery|celery|aka=celery
-peas|Frozen peas|11312|PEAS,GRN,FRZ,UNPREP|frozen|smallveg|30|200|5||peas,pea|cook=4;aka=frozen peas,peas
-sweetcorn|Sweetcorn, tinned, drained|11172|CORN,SWT,YEL,CND,WHL KERNEL,DRND|ready to eat|smallveg|30|200|5||sweetcorn,corn|aka=sweetcorn
-green_beans|Green beans|11052|BEANS,SNAP,GREEN,RAW|raw|greens|40|200|5||green beans,beans,bean|cook=6;aka=green beans
-avocado|Avocado|09037|AVOCADOS,RAW,ALL|raw|avocado|30|150|5||avocado|aka=avocado,guacamole
-tinned_tomatoes|Tinned chopped tomatoes|11531|TOMATOES,RED,RIPE,CND,PACKED IN TOMATO JUC|ready to eat|tomatosauce|100|400|10||tomato,tomatoes|aka=chopped tomatoes,tinned tomatoes
-passata|Passata|11547|TOMATO PRODUCTS,CND,PUREE,WO|ready to eat|tomatosauce|80|400|10||tomato,tomatoes|aka=passata
-tomato_puree|Tomato puree|11546|TOMATO PRODUCTS,CND,PASTE|ready to eat|puree|5|50|5||tomato,tomatoes|aka=tomato puree,tomato purée
-coriander|Fresh coriander|11165|CORIANDER.*LEAVES,RAW|raw|herb|5|30|5||coriander,herbs|aka=fresh coriander
-parsley|Fresh parsley|11297|PARSLEY,FRSH|raw|herb|5|30|5||parsley,herbs|aka=fresh parsley,parsley
-basil|Fresh basil|02044|BASIL,FRESH|raw|herb|5|30|5||basil,herbs|aka=fresh basil,basil leaves
-lemon_juice|Lemon juice|09152|LEMON JUICE,RAW|ready to eat|citrus|5|40|5||lemon,lemons,citrus|aka=lemon juice,lemon
-lime_juice|Lime juice|09160|LIME JUICE,RAW|ready to eat|citrus|5|40|5||lime,limes,citrus|aka=lime juice,lime
-banana|Banana|09040|BANANAS,RAW|raw|fruit|50|150|5||banana,bananas,fruit|aka=banana
-strawberries|Strawberries|09316|STRAWBERRIES,RAW|raw|fruit|40|200|5||strawberry,strawberries,fruit,berries|aka=strawberries
-raspberries|Raspberries|09302|RASPBERRIES,RAW|raw|fruit|40|200|5||raspberry,raspberries,fruit,berries|aka=raspberries
-apple|Apple|09003|APPLES,RAW,WITH SKIN|raw|fruit|50|200|5||apple,apples,fruit|aka=apple
+onion|Onion|USDA 11282|raw|onion|20|200|5||onion,onions|aka=onion
+red_onion|Red onion|USDA 11282|raw|onion|20|200|5||onion,onions|aka=red onion;note=USDA lists one value for all raw onions
+spring_onion|Spring onions|USDA 11291|raw|onion|10|80|5||onion,onions,spring onion|aka=spring onions
+leek|Leek|USDA 11246|raw|onion|30|200|5||leek,leeks|cook=8;aka=leek
+garlic|Garlic|USDA 11215|raw|aromatic|5|20|5||garlic|aka=garlic
+ginger|Fresh ginger|USDA 11216|raw|aromatic|5|30|5||ginger|aka=fresh ginger,ginger
+red_chilli|Red chilli|USDA 11819|raw|aromatic|5|30|5||chilli,chillies|aka=red chilli
+red_pepper|Red pepper|USDA 11821|raw|softveg|30|250|5||pepper,peppers,sweet pepper|aka=red pepper
+green_pepper|Green pepper|USDA 11333|raw|softveg|30|250|5||pepper,peppers,sweet pepper|aka=green pepper
+courgette|Courgette|USDA 11477|raw|softveg|30|250|5||courgette,courgettes|aka=courgette
+aubergine|Aubergine|USDA 11209|raw|softveg|50|300|5||aubergine,aubergines|cook=15;aka=aubergine
+mushrooms|Mushrooms|USDA 11260|raw|softveg|30|250|5||mushroom,mushrooms|aka=mushrooms
+tomatoes|Fresh tomatoes|USDA 11529|raw|saladveg|30|300|5||tomato,tomatoes|aka=fresh tomatoes,cherry tomatoes
+cucumber|Cucumber|USDA 11205|raw|saladveg|30|200|5||cucumber|aka=cucumber
+lettuce|Romaine lettuce|USDA 11251|raw|leaf|20|150|5||lettuce,salad|aka=romaine lettuce,lettuce
+rocket|Rocket|USDA 11959|raw|leaf|10|80|5||rocket,salad|aka=rocket
+spinach|Spinach|USDA 11457|raw|leaf|30|200|5||spinach|aka=spinach
+kale|Kale|USDA 11233|raw|greens|30|200|5||kale|cook=5;aka=kale
+cabbage|Cabbage|USDA 11109|raw|greens|30|250|5||cabbage|aka=cabbage
+pak_choi|Pak choi|USDA 11116|raw|greens|30|250|5||pak choi|aka=pak choi
+broccoli|Broccoli|USDA 11090|raw|greens|50|300|5||broccoli|cook=5;aka=broccoli
+cauliflower|Cauliflower|USDA 11135|raw|greens|50|300|5||cauliflower|cook=8;aka=cauliflower
+brussels_sprouts|Brussels sprouts|USDA 11098|raw|greens|50|250|5||sprouts,brussels sprouts|cook=10;aka=brussels sprouts
+asparagus|Asparagus|USDA 11011|raw|greens|40|200|5||asparagus|cook=4;aka=asparagus
+carrots|Carrots|USDA 11124|raw|rootveg|30|250|5||carrot,carrots|aka=carrots
+parsnip|Parsnip|USDA 11298|raw|rootveg|50|250|5||parsnip,parsnips|cook=20;aka=parsnips
+butternut_squash|Butternut squash|USDA 11485|raw|rootveg|50|350|5||squash,butternut squash|cook=25;aka=butternut squash,squash
+celery|Celery|USDA 11143|raw|onion|20|150|5|celery|celery|aka=celery
+peas|Frozen peas|USDA 11312|frozen|smallveg|30|200|5||peas,pea|cook=4;aka=frozen peas,peas
+sweetcorn|Sweetcorn, tinned, drained|USDA 11172|ready to eat|smallveg|30|200|5||sweetcorn,corn|aka=sweetcorn
+green_beans|Green beans|USDA 11052|raw|greens|40|200|5||green beans,beans,bean|cook=6;aka=green beans
+avocado|Avocado|USDA 09037|raw|avocado|30|150|5||avocado|aka=avocado,guacamole
+tinned_tomatoes|Tinned chopped tomatoes|USDA 11531|ready to eat|tomatosauce|100|400|10||tomato,tomatoes|aka=chopped tomatoes,tinned tomatoes
+passata|Passata|USDA 11547|ready to eat|tomatosauce|80|400|10||tomato,tomatoes|aka=passata
+tomato_puree|Tomato puree|USDA 11546|ready to eat|puree|5|50|5||tomato,tomatoes|aka=tomato puree,tomato purée
+coriander|Fresh coriander|USDA 11165|raw|herb|5|30|5||coriander,herbs|aka=fresh coriander
+parsley|Fresh parsley|USDA 11297|raw|herb|5|30|5||parsley,herbs|aka=fresh parsley,parsley
+basil|Fresh basil|USDA 02044|raw|herb|5|30|5||basil,herbs|aka=fresh basil,basil leaves
+lemon_juice|Lemon juice|USDA 09152|ready to eat|citrus|5|40|5||lemon,lemons,citrus|aka=lemon juice,lemon
+lime_juice|Lime juice|USDA 09160|ready to eat|citrus|5|40|5||lime,limes,citrus|aka=lime juice,lime
+banana|Banana|USDA 09040|raw|fruit|50|150|5||banana,bananas,fruit|aka=banana
+strawberries|Strawberries|USDA 09316|raw|fruit|40|200|5||strawberry,strawberries,fruit,berries|aka=strawberries
+raspberries|Raspberries|USDA 09302|raw|fruit|40|200|5||raspberry,raspberries,fruit,berries|aka=raspberries
+apple|Apple|USDA 09003|raw|fruit|50|200|5||apple,apples,fruit|aka=apple
 ## Dairy and fats
-cheddar|Cheddar|01009|CHEESE,CHEDDAR|ready to eat|hardcheese|10|80|5|milk|cheese,dairy|aka=cheddar cheese,cheddar
-parmesan|Parmesan|01033|CHEESE,PARMESAN,HARD|ready to eat|hardcheese|5|50|5|milk|cheese,dairy|aka=parmesan cheese,parmesan
-mozzarella|Mozzarella|01026|CHEESE,MOZZARELLA,WHL MILK|ready to eat|softcheese|20|125|5|milk|cheese,dairy|aka=mozzarella cheese,mozzarella
-feta|Feta|01019|CHEESE,FETA|ready to eat|softcheese|20|100|5|milk|cheese,dairy|aka=feta cheese,feta
-cream_cheese|Cream cheese, full fat|01017|CHEESE,CREAM|ready to eat|creamy|15|80|5|milk|cheese,dairy|aka=cream cheese
-greek_yoghurt|Greek-style yoghurt, whole milk|01293|YOGURT,GREEK,PLN,WHL MILK|ready to eat|creamy|20|250|5|milk|yoghurt,yogurt,dairy|aka=greek yoghurt,greek-style yoghurt,yoghurt,yogurt
-soured_cream|Soured cream|01056|CREAM,SOUR,CULTURED|ready to eat|creamy|15|100|5|milk|cream,dairy|aka=soured cream,sour cream
-whipping_cream|Whipping cream|01053|CREAM,FLUID,HVY WHIPPING|ready to eat|creamy|15|120|5|milk|cream,dairy|aka=whipping cream;note=36% fat, close to UK whipping cream. UK double cream (about 48% fat) is richer, so don't swap it in
-whole_milk|Whole milk|01077|MILK,WHL,3.25|ready to eat|milk|20|300|10|milk|milk,dairy|aka=whole milk
-butter|Butter, salted|01001|BUTTER,WITH SALT|ready to eat|fat|5|40|5|milk|butter,dairy|aka=butter
-olive_oil|Olive oil|04053|OIL,OLIVE|ready to eat|fat|5|35|5||oil,olive oil|aka=olive oil
-vegetable_oil|Rapeseed (vegetable) oil|04582|OIL,CANOLA|ready to eat|fat|5|35|5||oil,vegetable oil|aka=vegetable oil,rapeseed oil
-sesame_oil|Sesame oil|04058|OIL,SESAME|ready to eat|fat|5|20|5|sesame|oil,sesame|aka=sesame oil
-coconut_milk|Coconut milk, tinned|12118|COCONUT MILK,CND|ready to eat|coconut|50|300|10||coconut|aka=coconut milk
-mayonnaise|Mayonnaise|04025|SALAD DRSNG,MAYO,REG|ready to eat|condiment|10|50|5|eggs,mustard|mayo,mayonnaise|aka=mayonnaise,mayo;has=egg
+cheddar|Cheddar|USDA 01009|ready to eat|hardcheese|10|80|5|milk|cheese,dairy|aka=cheddar cheese,cheddar
+parmesan|Parmesan|USDA 01033|ready to eat|hardcheese|5|50|5|milk|cheese,dairy|aka=parmesan cheese,parmesan
+mozzarella|Mozzarella|USDA 01026|ready to eat|softcheese|20|125|5|milk|cheese,dairy|aka=mozzarella cheese,mozzarella
+feta|Feta|USDA 01019|ready to eat|softcheese|20|100|5|milk|cheese,dairy|aka=feta cheese,feta
+cream_cheese|Cream cheese, full fat|USDA 01017|ready to eat|creamy|15|80|5|milk|cheese,dairy|aka=cream cheese
+greek_yoghurt|Greek-style yoghurt, whole milk|USDA 01293|ready to eat|creamy|20|250|5|milk|yoghurt,yogurt,dairy|aka=greek yoghurt,greek-style yoghurt,yoghurt,yogurt
+soured_cream|Soured cream|USDA 01056|ready to eat|creamy|15|100|5|milk|cream,dairy|aka=soured cream,sour cream
+whipping_cream|Whipping cream|USDA 01053|ready to eat|creamy|15|120|5|milk|cream,dairy|aka=whipping cream;note=36% fat, close to UK whipping cream. UK double cream (about 48% fat) is richer, so don't swap it in
+whole_milk|Whole milk|USDA 01077|ready to eat|milk|20|300|10|milk|milk,dairy|aka=whole milk
+butter|Butter, salted|USDA 01001|ready to eat|fat|5|40|5|milk|butter,dairy|aka=butter
+olive_oil|Olive oil|USDA 04053|ready to eat|fat|5|35|5||oil,olive oil|aka=olive oil
+vegetable_oil|Rapeseed (vegetable) oil|USDA 04582|ready to eat|fat|5|35|5||oil,vegetable oil|aka=vegetable oil,rapeseed oil
+sesame_oil|Sesame oil|USDA 04058|ready to eat|fat|5|20|5|sesame|oil,sesame|aka=sesame oil
+coconut_milk|Coconut milk, tinned|CoFID 14-889|ready to eat|coconut|50|300|10||coconut|aka=coconut milk
+mayonnaise|Mayonnaise|CoFID 17-654|ready to eat|condiment|10|50|5|eggs,mustard|mayo,mayonnaise|aka=mayonnaise,mayo;has=egg
 ## Stock, sauces, spices, chocolate
-chicken_broth|Chicken broth, ready made|06194|CHICK BROTH,RTS|ready to eat|stock|50|500|10|celery|chicken,broth,stock|aka=chicken broth,chicken stock,broth,stock;note=Celery is assumed because most UK stocks contain it. Check the label
-beef_broth|Beef stock, ready made|06008|BF BROTH OR BOUILLON CND,RTS|ready to eat|stock|50|500|10|celery|beef,broth,stock|aka=beef stock,beef broth,stock;note=Celery is assumed because most UK stocks contain it. Check the label
-gravy_granules|Beef gravy granules|06118|GRAVY,BROWN,DRY|dry|gravy|5|30|5|gluten,celery,milk,soya|beef,gravy|cook=2;aka=gravy granules,gravy;proxy=USDA dry brown gravy mix; UK granules are usually higher in fat. Check the label
-chilli_jam|Chilli jam|19297|JAMS AND PRESERVES|ready to eat|sweetsauce|10|50|5||jam,chilli,chilli jam|aka=chilli jam,sweet chilli jam;proxy=USDA has no chilli jam, so this uses its general jam value. Check your jar
-soy_sauce|Soy sauce|16123|SOY SAU MADE FROM SOY&WHEAT|ready to eat|savourysauce|5|40|5|soya,gluten|soy,soya,soy sauce|aka=soy sauce
-worcestershire_sauce|Worcestershire sauce|06971|WORCESTERSHIRE|ready to eat|savourysauce|5|20|5|fish,gluten|worcestershire,fish,anchovy|aka=worcestershire sauce;has=anchovies
-hoisin|Hoisin sauce|06175|SAUCE,HOISIN|ready to eat|sweetsauce|10|50|5|soya,gluten,sesame|hoisin,soya|aka=hoisin sauce,hoisin
-sriracha|Sriracha|06631|SRIRACHA|ready to eat|hotsauce|5|30|5|sulphites|chilli,hot sauce|aka=sriracha
-bbq_sauce|Barbecue sauce|06150|SAUCE,BARBECUE|ready to eat|sweetsauce|10|50|5|mustard,celery|barbecue,bbq|aka=barbecue sauce,bbq sauce
-ketchup|Tomato ketchup|11935|CATSUP|ready to eat|sweetsauce|10|40|5|celery|tomato,ketchup|aka=tomato ketchup,ketchup
-salsa|Tomato salsa|06164|SAUCE,SALSA,RTS|ready to eat|salsa|20|150|5||tomato,salsa|aka=tomato salsa,salsa
-mustard|Yellow mustard|02046|MUSTARD,PREPARED|ready to eat|hotsauce|5|20|5|mustard|mustard|aka=mustard
-pesto|Green pesto, chilled|06626|SAUCE,PESTO,RTS,REFR|ready to eat|pesto|15|70|5|milk,nuts|pesto,cheese,basil,nuts|aka=green pesto,pesto;has=cheese,cashew nuts,pine nuts
-hummus|Hummus|16158|HUMMUS,COMMERCIAL|ready to eat|dip|20|120|5|sesame|hummus,chickpeas,chickpea|aka=hummus,houmous;has=chickpeas,tahini
-balsamic|Balsamic vinegar|02069|VINEGAR,BALSAMIC|ready to eat|vinegar|5|30|5|sulphites|vinegar|aka=balsamic vinegar,balsamic
-curry_powder|Curry powder|02015|CURRY POWDER|dry|spice|5|15|5|mustard|curry,spice,spices|cook=5;aka=curry powder;note=Mustard is assumed because many UK blends contain it
-chilli_powder|Chilli powder|02009|CHILI POWDER|dry|spice|5|15|5||chilli,spice,spices|cook=5;aka=chilli powder
-paprika|Smoked paprika|02028|PAPRIKA|dry|spice|5|15|5||paprika,spice,spices|cook=5;aka=smoked paprika,paprika
-cumin|Ground cumin|02014|CUMIN SEED|dry|spice|5|15|5||cumin,spice,spices|cook=5;aka=ground cumin,cumin
-dark_chocolate|Dark chocolate, 70%+|19904|70-85% CACAO|ready to eat|chocolate|10|50|5|milk,soya|chocolate|aka=dark chocolate,chocolate;note=Milk and soya are assumed because most UK bars contain traces
-cocoa|Cocoa powder|19165|COCOA,DRY PDR,UNSWTND|dry|cocoa|5|20|5||chocolate,cocoa|aka=cocoa powder,cocoa
+chicken_broth|Chicken broth, ready made|USDA 06194|ready to eat|stock|50|500|10|celery|chicken,broth,stock|aka=chicken broth,chicken stock,broth,stock;note=Celery is assumed because most UK stocks contain it. Check the label
+beef_broth|Beef stock, ready made|USDA 06008|ready to eat|stock|50|500|10|celery|beef,broth,stock|aka=beef stock,beef broth,stock;note=Celery is assumed because most UK stocks contain it. Check the label
+gravy_granules|Beef gravy granules|CoFID 17-724|dry|gravy|5|30|5|gluten,celery,milk,soya|beef,gravy|cook=2;aka=gravy granules,gravy
+chilli_jam|Chilli jam|USDA 19297|ready to eat|sweetsauce|10|50|5||jam,chilli,chilli jam|aka=chilli jam,sweet chilli jam;proxy=USDA has no chilli jam, so this uses its general jam value. Check your jar
+soy_sauce|Soy sauce|USDA 16123|ready to eat|savourysauce|5|40|5|soya,gluten|soy,soya,soy sauce|aka=soy sauce
+worcestershire_sauce|Worcestershire sauce|USDA 06971|ready to eat|savourysauce|5|20|5|fish,gluten|worcestershire,fish,anchovy|aka=worcestershire sauce;has=anchovies
+hoisin|Hoisin sauce|USDA 06175|ready to eat|sweetsauce|10|50|5|soya,gluten,sesame|hoisin,soya|aka=hoisin sauce,hoisin
+sriracha|Sriracha|USDA 06631|ready to eat|hotsauce|5|30|5|sulphites|chilli,hot sauce|aka=sriracha
+bbq_sauce|Barbecue sauce|USDA 06150|ready to eat|sweetsauce|10|50|5|mustard,celery|barbecue,bbq|aka=barbecue sauce,bbq sauce
+ketchup|Tomato ketchup|CoFID 17-709|ready to eat|sweetsauce|10|40|5|celery|tomato,ketchup|aka=tomato ketchup,ketchup
+salsa|Tomato salsa|USDA 06164|ready to eat|salsa|20|150|5||tomato,salsa|aka=tomato salsa,salsa
+mustard|Yellow mustard|USDA 02046|ready to eat|hotsauce|5|20|5|mustard|mustard|aka=mustard
+pesto|Green pesto, chilled|USDA 06626|ready to eat|pesto|15|70|5|milk,nuts|pesto,cheese,basil,nuts|aka=green pesto,pesto;has=cheese,cashew nuts,pine nuts
+hummus|Hummus|CoFID 13-556|ready to eat|dip|20|120|5|sesame|hummus,chickpeas,chickpea|aka=hummus,houmous;has=chickpeas,tahini
+balsamic|Balsamic vinegar|USDA 02069|ready to eat|vinegar|5|30|5|sulphites|vinegar|aka=balsamic vinegar,balsamic
+curry_powder|Curry powder|USDA 02015|dry|spice|5|15|5|mustard|curry,spice,spices|cook=5;aka=curry powder;note=Mustard is assumed because many UK blends contain it
+chilli_powder|Chilli powder|USDA 02009|dry|spice|5|15|5||chilli,spice,spices|cook=5;aka=chilli powder
+paprika|Smoked paprika|USDA 02028|dry|spice|5|15|5||paprika,spice,spices|cook=5;aka=smoked paprika,paprika
+cumin|Ground cumin|USDA 02014|dry|spice|5|15|5||cumin,spice,spices|cook=5;aka=ground cumin,cumin
+dark_chocolate|Dark chocolate, 70%+|USDA 19904|ready to eat|chocolate|10|50|5|milk,soya|chocolate|aka=dark chocolate,chocolate;note=Milk and soya are assumed because most UK bars contain traces
+cocoa|Cocoa powder|USDA 19165|dry|cocoa|5|20|5||chocolate,cocoa|aka=cocoa powder,cocoa
 ## Nuts, seeds, pulses, and foods you might exclude
-cashews|Cashew nuts|12087|CASHEW NUTS,RAW|ready to eat|nut|10|50|5|nuts|nuts,nut,cashew,cashews|aka=cashew nuts,cashew
-almonds|Almonds|12061|ALMONDS|ready to eat|nut|10|50|5|nuts|nuts,nut,almond,almonds|aka=almonds
-peanut_butter|Peanut butter|16098|PEANUT BUTTER,SMOOTH.*W/ SALT|ready to eat|nutbutter|10|50|5|peanuts|peanut,peanuts,nuts,nut|aka=peanut butter
-walnuts|Walnuts|12155|WALNUTS,ENGLISH|ready to eat|nut|10|50|5|nuts|nuts,nut,walnut,walnuts|aka=walnuts
-red_lentils|Red lentils|16144|LENTILS,PINK OR RED|dry|pulse|40|150|5||lentil,lentils,pulses,legumes|cook=20;aka=red lentils,lentils
-chickpeas|Tinned chickpeas, drained|16358|CHICKPEAS.*CND,DRND SOL|ready to eat|pulse|60|240|5||chickpea,chickpeas,pulses,legumes|aka=chickpeas
-kidney_beans|Tinned kidney beans|16029|BEANS,KIDNEY,ALL TYPES.*CND|ready to eat|pulse|60|240|5||beans,bean,pulses,legumes|aka=kidney beans
-black_beans|Tinned black beans|16018|BEANS,BLACK TURTLE.*CND|ready to eat|pulse|60|240|5||beans,bean,pulses,legumes|aka=black beans
-honey|Honey|19296|HONEY|ready to eat|sweetsauce|5|30|5||honey|aka=honey
-strawberry_jam|Strawberry jam|19297|JAMS AND PRESERVES|ready to eat|sweetsauce|10|40|5||jam|aka=strawberry jam,jam
-sugar|Sugar|19335|SUGARS,GRANULATED|ready to eat|sugar|5|20|5||sugar|aka=caster sugar,sugar
-jelly_sweets|Jelly sweets|19106|GUMDROPS|ready to eat|sweets|10|50|5||sweets,sugary sweets,candy|aka=jelly sweets,sweets
+cashews|Cashew nuts|USDA 12087|ready to eat|nut|10|50|5|nuts|nuts,nut,cashew,cashews|aka=cashew nuts,cashew
+almonds|Almonds|USDA 12061|ready to eat|nut|10|50|5|nuts|nuts,nut,almond,almonds|aka=almonds
+peanut_butter|Peanut butter|USDA 16098|ready to eat|nutbutter|10|50|5|peanuts|peanut,peanuts,nuts,nut|aka=peanut butter
+walnuts|Walnuts|USDA 12155|ready to eat|nut|10|50|5|nuts|nuts,nut,walnut,walnuts|aka=walnuts
+red_lentils|Red lentils|USDA 16144|dry|pulse|40|150|5||lentil,lentils,pulses,legumes|cook=20;aka=red lentils,lentils
+chickpeas|Tinned chickpeas, drained|USDA 16358|ready to eat|pulse|60|240|5||chickpea,chickpeas,pulses,legumes|aka=chickpeas
+kidney_beans|Tinned kidney beans|USDA 16029|ready to eat|pulse|60|240|5||beans,bean,pulses,legumes|aka=kidney beans
+black_beans|Tinned black beans|USDA 16018|ready to eat|pulse|60|240|5||beans,bean,pulses,legumes|aka=black beans
+honey|Honey|USDA 19296|ready to eat|sweetsauce|5|30|5||honey|aka=honey
+strawberry_jam|Strawberry jam|USDA 19297|ready to eat|sweetsauce|10|40|5||jam|aka=strawberry jam,jam
+sugar|Sugar|USDA 19335|ready to eat|sugar|5|20|5||sugar|aka=caster sugar,sugar
+jelly_sweets|Jelly sweets|USDA 19106|ready to eat|sweets|10|50|5||sweets,sugary sweets,candy|aka=jelly sweets,sweets

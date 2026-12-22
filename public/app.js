@@ -59,7 +59,7 @@ const curate = () => work('Inventing your meals…', async () => {
   let r; try { r = await ask('curate'); } catch { return builtIn([], [OFFLINE]); }
   if (r.ok) setPlan(r.plan, r); else fail(r);
 });
-const regenerate = () => (S.plan?.meals.some((m) => m.source === 'ai') && ai ? curate() : (builtIn(), render(), toast('New day ready')));
+const regenerate = () => (S.plan?.meals.some((m) => m.source === 'ai') && ai ? curate() : (builtIn(), render(), scrollTo(0, 0)));
 const swapMeal = (slot) => (ai ? work('Finding a different meal…', async () => {
   let r; try { r = await ask('swap', { slot }); } catch { return builtIn(S.plan.meals.filter((m) => m.slot !== slot), [OFFLINE]); }
   if (r.ok) setPlan(r.plan, r); else fail(r);
@@ -95,73 +95,87 @@ const notesHtml = () => [
   messages.fail ? `<div class="note bad" role="alert"><b>I couldn't make that plan</b>${messages.fail.reasons.map((r) => `<p>${esc(r)}</p>`).join('')}${messages.fail.suggestions.length ? `<p><b>Try this:</b> ${messages.fail.suggestions.map(esc).join(' ')}</p>` : ''}</div>` : '',
   ...messages.warnings.map((w) => `<div class="note">${esc(w)}</div>`), ...messages.notes.map((w) => `<div class="note info">${esc(w)}</div>`)].join('');
 
+const ICON = {
+  up: '<path d="M7 11v9H3v-9zM7 11l4-8c1.7 0 2.5 1.2 2.2 3L12.5 9.5H19a2 2 0 0 1 2 2.4l-1.300 6.5A2 2 0 0 1 17.7 20H7"/>',
+  save: '<path d="M6 3h12v18l-6-4.5L6 21z"/>', more: '<path d="M5 9l7 7 7-7"/>',
+};
+ICON.down = `<g transform="rotate(180 12 12)">${ICON.up}</g>`;
+const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
+/** The colour class for a meal: its biggest portion of meat, fish or egg, or "veg" if there's none. */
+const colour = (m) => {
+  const main = m.items.filter((i) => FOOD[i.id].meat).sort((a, b) => b.grams - a.grams)[0]; if (!main) return 'veg';
+  const t = FOOD[main.id].tags[0]; return t === 'shellfish' ? 'fish' : t;
+};
 function mealHtml(m) {
   const t = E.totals(m.items); const vote = RATED(m); const flagged = m.items.map((i) => FOOD[i.id]).filter((f) => f.flag || f.note);
-  const isOpen = (k) => (open.has(`${m.uid}${k}`) ? 'open' : '');
-  return `<article class="card" data-slot="${m.slot}">
-  <p class="dim small" style="margin:0 0 4px">${esc(m.time)} · ${cap(m.kind)} · ${m.source === 'ai' ? 'AI idea' : m.source === 'saved' ? 'Saved' : 'Built-in'}${m.edited ? ', edited' : ''}</p>
-  <h2>${esc(m.name)}</h2>
-  <p class="meta num"><span><b>${n0(t.kcal)}</b> kcal</span><span><b>${n0(t.protein)}g</b> protein</span><span>${m.minutes} min</span></p>
-  ${m.why ? `<p class="dim">${esc(m.why)}</p>` : ''}
-  <details data-key="${m.uid}i" ${isOpen('i')}><summary>Ingredients</summary>
-    <ul class="list">${m.items.map((i) => `<li><button class="ing" data-act="swap-item" data-id="${i.id}" aria-label="Swap ${esc(FOOD[i.id].name)}"><span>${esc(FOOD[i.id].name)}${FOOD[i.id].flag ? ' *' : ''}<span class="amt num">${esc(E.amount(i))} ${FOOD[i.id].state === 'ready to eat' ? '' : esc(FOOD[i.id].state)}</span></span><span class="num">${n0(E.itemKcal(i))} kcal</span><span class="go">Swap</span></button></li>`).join('')}</ul>
+  const icon = (act, k, on, label) => `<button class="icon ${on ? 'on' : ''}" data-act="${act}" aria-pressed="${on}" aria-label="${label}">${svg(k)}</button>`;
+  return `<article class="meal ${colour(m)}" data-slot="${m.slot}">
+  <details data-key="${m.uid}" ${open.has(m.uid) ? 'open' : ''}>
+    <summary><span class="when num"><span>${esc(m.time)} ${cap(m.kind)}</span><span class="kcal">${n0(t.kcal)} kcal</span></span><h2>${esc(m.name)}</h2><span class="facts num"><span>${n0(t.protein)}g protein, ${m.minutes} minutes</span>${svg('more')}</span></summary>
+    <div class="body">
+    ${m.why ? `<p>${esc(m.why)}</p>` : ''}
+    <div class="hint"><h3>Ingredients</h3><span class="dim small">Tap one to swap it</span></div>
+    <ul class="list">${m.items.map((i) => `<li><button class="ing num" data-act="swap-item" data-id="${i.id}" aria-label="${esc(`${E.amount(i)} ${FOOD[i.id].name}, ${n0(E.itemKcal(i))} kcal. Swap`)}"><b>${esc(E.amount(i))}${FOOD[i.id].state === 'ready to eat' ? '' : `<small>${esc(FOOD[i.id].state)}</small>`}</b><span>${esc(FOOD[i.id].name)}${FOOD[i.id].flag ? ' *' : ''}</span><span class="kcal">${n0(E.itemKcal(i))} kcal</span></button></li>`).join('')}</ul>
     <p class="sum num"><span>Total</span><span>${n0(t.kcal)} kcal</span></p>
-    ${flagged.map((f) => `<p class="dim small">${f.flag ? '* ' : ''}<b>${esc(f.name)}:</b> ${f.flag ? 'unverified value. ' : ''}${esc(f.flag ?? f.note)}.</p>`).join('')}
+    ${flagged.map((f) => `<p class="dim small">${f.flag ? '* ' : ''}${esc(f.name)}: ${f.flag ? 'unverified value. ' : ''}${esc(f.flag ?? f.note)}.</p>`).join('')}
+    <h3>Method</h3><ol class="steps">${E.renderSteps(m).map((x) => `<li><span>${esc(x)}</span></li>`).join('')}</ol>
+    ${E.safetyNotes(m).length ? `<h3>Cook it safely</h3>${E.safetyNotes(m).map((x) => `<p class="small">${esc(x)}</p>`).join('')}` : ''}
+    <p class="dim small after">${m.source === 'ai' ? 'Invented by AI, checked and measured by the app' : m.source === 'saved' ? 'From your saved meals' : 'Built-in recipe'}${m.edited ? ', edited by you' : ''}.</p>
+    </div>
   </details>
-  <details data-key="${m.uid}s" ${isOpen('s')}><summary>Method</summary>
-    <ol class="steps">${E.renderSteps(m).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-    ${E.safetyNotes(m).length ? `<h3>Cook it safely</h3>${E.safetyNotes(m).map((s) => `<p class="small">${esc(s)}</p>`).join('')}` : ''}
-  </details>
-  <div class="actions">
-    <button class="btn ${vote === 1 ? 'on' : ''}" data-act="up" aria-pressed="${vote === 1}">👍 Like</button><button class="btn ${vote === -1 ? 'on' : ''}" data-act="down" aria-pressed="${vote === -1}">👎 Not for me</button>
-    <button class="btn" data-act="swap-meal" ${busy ? 'disabled' : ''}>Swap meal</button><button class="btn ${SAVED(m) ? 'on' : ''}" data-act="fav" aria-pressed="${SAVED(m)}">${SAVED(m) ? 'Saved' : 'Save'}</button>
-  </div></article>`;
+  <div class="bar"><button class="swap" data-act="swap-meal" ${busy ? 'disabled' : ''}>Swap meal</button>${icon('up', 'up', vote === 1, 'Like')}${icon('down', 'down', vote === -1, 'Not for me')}${icon('fav', 'save', SAVED(m), 'Save as favourite')}</div></article>`;
 }
+const chatHtml = () => (S.chat.length ? `<section class="log" aria-label="Chat">${S.chat.map((c) => `<p class="${c.role === 'me' ? 'me' : ''}">${esc(c.text)}</p>`).join('')}</section>` : '');
+const busyHtml = () => (busy ? `<div class="busy" role="status"><span>${esc(busy.label)}</span><span id="secs" class="dim num" aria-hidden="true">${busy.secs}s</span></div><div class="scale busy-scale"><i></i><i></i><i></i></div>` : '');
 const VIEWS = {
   today() {
-    const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    const t = S.plan && E.dayTotals(S.plan);
-    const bar = (v, g) => `<div class="bar"><i class="${v < g * 0.95 ? 'low' : ''}" style="width:${Math.min(100, (v / g) * 100)}%"></i></div>`;
-    return `<h1>${date}</h1>
-    ${t ? `<div class="totals num"><div><div class="big">${n0(t.kcal)}</div><span class="dim">of ${n0(S.settings.target)} kcal</span>${bar(t.kcal, S.settings.target)}</div><div><div class="big">${n0(t.protein)}g</div><span class="dim">${S.settings.protein ? `of ${S.settings.protein}g protein` : 'protein'}</span>${S.settings.protein ? bar(t.protein, S.settings.protein) : ''}</div></div>` : `<p class="dim">${n0(S.settings.target)} kcal over ${S.settings.meals.length} meal${S.settings.meals.length > 1 ? 's' : ''}, made from foods you like.</p>`}
-    <div class="row"><button class="btn primary" data-act="curate" ${busy ? 'disabled' : ''}>Curate my day</button><button class="btn" data-act="regen" ${busy ? 'disabled' : ''}>${S.plan ? 'Regenerate day' : 'Quick plan'}</button></div>
-    ${busy ? `<div class="note info busy" role="status"><span>${esc(busy.label)} <span id="secs" class="dim num" aria-hidden="true">${busy.secs}s</span></span></div>` : ''}
-    ${!ai && !busy && !S.plan ? '<p class="dim small">AI is off until you add an API key, so both buttons use built-in recipes for now.</p>' : ''}
+    const date = new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); const s = S.settings;
+    const off = busy ? 'disabled' : '';
+    if (!S.plan) {
+      return `<p class="dim">${date}</p><div class="empty"><h1>What are you eating today?</h1><p class="dim">${n0(s.target)} kcal${s.protein ? ` and ${s.protein}g protein` : ''}, over ${s.meals.length} meal${s.meals.length > 1 ? 's' : ''}.</p></div>
+      ${busyHtml()}<div class="stack"><button class="btn primary" data-act="curate" ${off}>Curate my day</button><button class="btn" data-act="regen" ${off}>Use built-in recipes</button></div>
+      ${!ai && !busy ? '<p class="dim small">AI is off until you add an API key, so both buttons use built-in recipes for now.</p>' : ''}${notesHtml()}`;
+    }
+    const t = E.dayTotals(S.plan); const low = s.protein && t.protein < s.protein * 0.95;
+    return `<p class="dim" style="margin:0">${date}</p>
+    <div class="totals num"><div><span class="big">${n0(t.kcal)}</span>of ${n0(s.target)} kcal</div><div class="${low ? 'low' : ''}"><span class="big">${n0(t.protein)}g</span>${s.protein ? `of ${s.protein}g protein` : 'protein'}</div></div>
+    ${busy ? busyHtml() : `<div class="scale" aria-hidden="true">${S.plan.meals.map((m) => `<i class="${colour(m)}" style="flex:${Math.round(E.totals(m.items).kcal)}"></i>`).join('')}</div>`}
     ${notesHtml()}
-    ${S.plan ? S.plan.meals.map(mealHtml).join('') : ''}
-    ${S.chat.length ? `<section class="log" aria-label="Chat">${S.chat.map((c) => `<p class="${c.role === 'me' ? 'me' : ''}">${esc(c.text)}</p>`).join('')}</section>` : ''}`;
+    ${S.plan.meals.map(mealHtml).join('')}
+    <div class="row" style="margin-top:18px"><button class="btn primary" data-act="curate" ${off}>Curate my day</button><button class="btn" data-act="regen" ${off}>Regenerate day</button></div>
+    ${chatHtml()}`;
   },
   shopping() {
     if (!S.plan) return '<h1>Shopping list</h1><p class="dim">Make a plan first and everything you need will be listed here.</p>';
     const list = E.shoppingList(S.plan); const aisles = [...new Set(list.map((i) => i.aisle))];
-    return `<div class="top"><h1>Shopping list</h1><button class="btn" data-act="copy">Copy list</button></div><p class="dim num">${S.ticks.length} of ${list.length} ticked</p>
-    ${aisles.map((a) => `<h3>${a}</h3><ul class="list">${list.filter((i) => i.aisle === a).map((i) => `<li><label class="tick"><input type="checkbox" data-tick="${i.id}" ${S.ticks.includes(i.id) ? 'checked' : ''}><span>${esc(i.name)}</span><span class="num">${esc(i.amount)}</span></label></li>`).join('')}</ul>`).join('')}`;
+    return `<div class="top"><h1>Shopping list</h1><button class="btn" data-act="copy">Copy list</button></div><p class="dim num" id="count">${S.ticks.length} of ${list.length} ticked</p>
+    ${aisles.map((a) => `<h3>${a}</h3><ul class="list">${list.filter((i) => i.aisle === a).map((i) => `<li><label class="tick"><input type="checkbox" data-tick="${i.id}" ${S.ticks.includes(i.id) ? 'checked' : ''}><b class="num">${esc(i.amount)}</b><span>${esc(i.name)}</span></label></li>`).join('')}</ul>`).join('')}`;
   },
   saved() {
-    return `<h1>Saved meals</h1>${S.favourites.length ? '' : '<p class="dim">Tap Save on a meal and it will appear here.</p>'}
-    ${S.favourites.map((f, n) => `<article class="card"><h2>${esc(f.name)}</h2><p class="meta"><span>${f.minutes} min</span><span>${f.items.slice(0, 4).map((i) => esc(E.shortName(FOOD[i.id]))).join(', ')}</span></p>
+    return `<h1>Saved meals</h1>${S.favourites.length ? '' : '<p class="dim">Tap the bookmark on a meal to keep it here.</p>'}
+    ${S.favourites.map((f, n) => `<article class="fav ${colour(f)}"><i></i><h2>${esc(f.name)}</h2><p class="dim">${f.minutes} minutes. ${cap(f.items.slice(0, 4).map((i) => esc(E.shortName(FOOD[i.id]))).join(', '))}</p>
     <div class="chips">${S.settings.meals.map((m, slot) => `<button class="btn" data-act="use" data-n="${n}" data-slot="${slot}">Use at ${m.time}</button>`).join('')}<button class="btn" data-act="unsave" data-n="${n}">Remove</button></div></article>`).join('')}`;
   },
   settings() {
     const s = S.settings; const sum = Math.round(s.meals.reduce((t, m) => t + Math.round(m.share), 0));
-    const terms = (key, label, hint) => `<div class="lab" id="l-${key}">${label}</div><div class="chips">${s[key].map((x, i) => (key === 'allergies' && Object.values(E.ALLERGENS).some((a) => a[0] === x) ? '' : `<button class="chip" data-act="remove" data-key="${key}" data-i="${i}" aria-label="Remove ${esc(x)}">${esc(x)}<span class="x">✕</span></button>`)).join('')}</div>
+    const terms = (key, label, hint) => `${key === 'allergies' ? `<div class="lab" id="l-${key}">${label}</div>` : `<h2 id="l-${key}">${label}</h2>`}<div class="chips">${s[key].map((x, i) => (key === 'allergies' && Object.values(E.ALLERGENS).some((a) => a[0] === x) ? '' : `<button class="chip" data-act="remove" data-key="${key}" data-i="${i}" aria-label="Remove ${esc(x)}">${esc(x)}<span class="x">✕</span></button>`)).join('')}</div>
       <form class="row" data-add="${key}"><input name="term" maxlength="60" aria-labelledby="l-${key}" placeholder="${hint}" enterkeyhint="done"><button class="btn" style="flex:none">Add</button></form>`;
     const unknown = E.unmatchedTerms([...s.hate, ...s.allergies]);
     return `<h1>Settings</h1>${notesHtml()}
     <div class="two"><label class="field"><span>Calories a day</span><input type="number" inputmode="numeric" data-set="target" min="1000" max="6000" value="${s.target}"></label>
     <label class="field"><span>Protein, g (optional)</span><input type="number" inputmode="numeric" data-set="protein" min="0" max="400" value="${s.protein || ''}" placeholder="No target"></label></div>
-    <div class="lab">Meals: time and share of calories (%)</div>
+    <div class="lab" style="margin-top:20px">Meals: time and share of calories (%)</div>
     ${s.meals.map((m, i) => `<div class="mealrow"><input type="time" data-time="${i}" value="${m.time}" aria-label="Meal ${i + 1} time"><input type="number" inputmode="numeric" data-share="${i}" min="5" max="100" value="${Math.round(m.share)}" aria-label="Meal ${i + 1} share, percent"><button class="btn" data-act="del-meal" data-i="${i}" aria-label="Remove meal ${i + 1}" ${s.meals.length === 1 ? 'disabled' : ''}>✕</button></div>`).join('')}
     <div class="row"><button class="btn" data-act="add-meal" ${s.meals.length >= 6 ? 'disabled' : ''}>Add a meal</button><button class="btn" data-act="even">Split evenly</button></div>
     ${s.meals.length > 2 ? `<p class="dim small">The shares are rebalanced to 100% when you change one${sum !== 100 ? ' (rounded here)' : ''}.</p>` : ''}
     <label class="field"><span>Longest cooking time per meal, minutes</span><input type="number" inputmode="numeric" data-set="maxMinutes" min="5" max="240" value="${s.maxMinutes}"></label>
     <label class="field"><span>Eggs</span><select data-set="eggs">${[['never', 'Never'], ['occasionally', 'Occasionally, not every day'], ['any', 'Any time']].map(([v, l]) => `<option value="${v}" ${s.eggs === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
-    <div class="card">${terms('love', 'Foods I love', 'e.g. salmon')}</div>
-    <div class="card">${terms('hate', 'Foods I hate', 'e.g. mushrooms')}<p class="dim small">Never used, even inside sauces and stock. For an exception, write “jam (except chilli jam)”.</p></div>
-    <div class="card"><div class="lab">Allergies</div><div class="chips">${Object.values(E.ALLERGENS).map(([l]) => `<button class="chip ${s.allergies.includes(l) ? 'on' : ''}" data-act="allergy" data-l="${l}" aria-pressed="${s.allergies.includes(l)}">${l}</button>`).join('')}</div>${terms('allergies', 'Something else', 'e.g. kiwi')}
-    <p class="note small">Ingredients vary by brand, so always check the label. This app can't guarantee a meal is free from an allergen.</p></div>
+    <div class="group">${terms('love', 'Foods I love', 'e.g. salmon')}</div>
+    <div class="group">${terms('hate', 'Foods I hate', 'e.g. mushrooms')}<p class="dim small">Never used, even inside sauces and stock. For an exception, write “jam (except chilli jam)”.</p></div>
+    <div class="group"><h2>Allergies</h2><div class="chips">${Object.values(E.ALLERGENS).map(([l]) => `<button class="chip ${s.allergies.includes(l) ? 'on' : ''}" data-act="allergy" data-l="${l}" aria-pressed="${s.allergies.includes(l)}">${l}</button>`).join('')}</div>${terms('allergies', 'Something else', 'e.g. kiwi')}
+    <p class="dim small">Ingredients vary by brand, so always check the label. This app can't guarantee a meal is free from an allergen.</p></div>
     ${unknown.length ? `<p class="dim small">Not in the food database: ${unknown.map((u) => esc(u)).join(', ')}. The AI is still told to avoid ${unknown.length > 1 ? 'them' : 'it'}, and any recipe mentioning ${unknown.length > 1 ? 'them' : 'it'} is rejected.</p>` : ''}
-    <p class="dim small">Calories come from USDA data for raw, dry or ready-to-eat weights, as shown on each ingredient. This is a planning tool, not medical advice.</p>
+    <p class="dim small">Calories come from USDA and UK CoFID data for raw, dry or ready-to-eat weights, as shown on each ingredient. This is a planning tool, not medical advice.</p>
     <button class="btn" data-act="reset">Reset settings to my defaults</button>`;
   },
 };
@@ -183,8 +197,8 @@ async function copyText(text) {
 function swapSheet(meal, id) {
   const options = E.swapOptions(meal, id, S.settings).map((f) => ({ f, r: E.swapIngredient(meal, id, f.id, S.settings) })).filter((x) => x.r.ok).slice(0, 14);
   const d = $('#sheet');
-  d.innerHTML = `<div class="top"><h2>Swap ${esc(E.shortName(FOOD[id]))}</h2><button class="btn" data-close>Close</button></div><p class="dim">Portions are rebalanced so the meal stays at ${n0(meal.kcalTarget)} kcal.</p>
-  ${options.length ? `<ul class="list">${options.map(({ f, r }) => `<li><button class="ing" data-new="${f.id}"><span>${esc(f.name)}<span class="amt num">${esc(E.amount(r.meal.items.find((i) => i.id === f.id)))}</span></span><span class="num dim">${n0(E.totals(r.meal.items).protein)}g protein</span><span class="go">Use</span></button></li>`).join('')}</ul>` : '<p>Nothing else fits this recipe and your exclusions. Try swapping the whole meal.</p>'}`;
+  d.innerHTML = `<div class="top"><h2>Swap ${esc(E.shortName(FOOD[id]))}</h2><button class="btn" data-close>Close</button></div><p class="dim">Portions are rebalanced so the meal stays at ${n0(meal.kcalTarget)} kcal. Protein is for the whole meal.</p>
+  ${options.length ? `<ul class="list">${options.map(({ f, r }) => `<li><button class="ing" data-new="${f.id}"><b class="num">${esc(E.amount(r.meal.items.find((i) => i.id === f.id)))}</b><span>${esc(f.name)}</span><span class="kcal num">${n0(E.totals(r.meal.items).protein)}g protein</span></button></li>`).join('')}</ul>` : '<p>Nothing else fits this recipe and your exclusions. Try swapping the whole meal.</p>'}`;
   d.onclick = (e) => {
     if (e.target === d || e.target.closest('[data-close]')) return d.close();
     const b = e.target.closest('[data-new]'); if (!b) return;
@@ -229,7 +243,7 @@ document.addEventListener('click', (e) => {
 document.addEventListener('toggle', (e) => { const k = e.target.dataset?.key; if (k) open[e.target.open ? 'add' : 'delete'](k); }, true);
 document.addEventListener('change', (e) => {
   const d = e.target.dataset;
-  if (d.tick) { S.ticks = e.target.checked ? [...S.ticks, d.tick] : S.ticks.filter((x) => x !== d.tick); save('ticks', S.ticks); $('#view p.num').textContent = `${S.ticks.length} of ${E.shoppingList(S.plan).length} ticked`; return; }
+  if (d.tick) { S.ticks = e.target.checked ? [...S.ticks, d.tick] : S.ticks.filter((x) => x !== d.tick); save('ticks', S.ticks); $('#count').textContent = `${S.ticks.length} of ${E.shoppingList(S.plan).length} ticked`; return; }
   if (!(d.set || d.time || d.share)) return;
   if (busy) { render(); return toast('Hang on, still working on your plan'); }
   if (d.set) { S.settings = E.cleanSettings({ ...S.settings, [d.set]: e.target.value }); applySettings(); render(); } else if (d.time) changeMeals(S.settings.meals.map((m, i) => (i === +d.time ? { ...m, time: e.target.value || m.time } : m)));
