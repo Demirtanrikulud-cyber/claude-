@@ -13,6 +13,10 @@ Needs [Node.js](https://nodejs.org) 20.12 or newer.
 
 Without a key the app still works, using built-in recipes. Only run it on a network you trust: anyone on the same Wi-Fi can open it and use your API credit (capped at 40 AI requests every 10 minutes).
 
+## Version without AI
+
+`npm run build:no-ai` makes `dist/no-ai/`: the same app with the AI parts switched off. It needs no key and no server of its own, so any static web host can serve it.
+
 ## Tests
 
 - `npm test`: 400 random days, 700+ ingredient swaps and mocked AI failures. No key needed.

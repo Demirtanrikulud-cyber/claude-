@@ -18,6 +18,7 @@ const S = {
 const known = (m) => m?.items?.every((i) => FOOD[i.id]) && Array.isArray(m.steps);
 if (S.plan && !(S.plan.meals?.length && S.plan.meals.every(known))) S.plan = null;
 S.favourites = S.favourites.filter(known);
+const NO_AI = document.documentElement.dataset.ai === 'off'; // Set in the no-AI version, which has no server.
 let tab = 'today'; let busy = null; let ai = false; let messages = { notes: [], warnings: [], fail: null }; const open = new Set();
 
 function newDay() {
@@ -66,7 +67,7 @@ const swapMeal = (slot) => (ai ? work('Finding a different meal…', async () =>
 }) : (builtIn(S.plan.meals.filter((m) => m.slot !== slot)), render()));
 const sendChat = (text) => work('Working on it…', async () => {
   let r;
-  try { r = await ask('chat', { message: text }); } catch { r = { ...E.localChat(text, S.plan, S.settings, context()), notices: [OFFLINE] }; if (!r.ok) r = { ...r, ok: true, plan: S.plan }; }
+  try { if (NO_AI) throw new Error('no AI'); r = await ask('chat', { message: text }); } catch { r = { ...E.localChat(text, S.plan, S.settings, context()), notices: NO_AI ? [] : [OFFLINE] }; if (!r.ok) r = { ...r, ok: true, plan: S.plan }; }
   S.chat.push({ role: 'me', text }, { role: 'you', text: r.ok ? (r.reply || 'Done.') : r.reasons.join(' ') }); S.chat = S.chat.slice(-12); save('chat', S.chat);
   if (!r.ok) return;
   if (r.shares) { S.settings = E.cleanSettings({ ...S.settings, meals: S.settings.meals.map((m, i) => ({ ...m, share: r.shares[i] })) }); save('settings', S.settings); }
@@ -133,8 +134,8 @@ const VIEWS = {
     const off = busy ? 'disabled' : '';
     if (!S.plan) {
       return `<p class="dim">${date}</p><div class="empty"><h1>What are you eating today?</h1><p class="dim">${n0(s.target)} kcal${s.protein ? ` and ${s.protein}g protein` : ''}, over ${s.meals.length} meal${s.meals.length > 1 ? 's' : ''}.</p></div>
-      ${busyHtml()}<div class="stack"><button class="btn primary" data-act="curate" ${off}>Curate my day</button><button class="btn" data-act="regen" ${off}>Use built-in recipes</button></div>
-      ${!ai && !busy ? '<p class="dim small">AI is off until you add an API key, so both buttons use built-in recipes for now.</p>' : ''}${notesHtml()}`;
+      ${busyHtml()}<div class="stack">${NO_AI ? '<button class="btn primary" data-act="regen">Plan my day</button>' : `<button class="btn primary" data-act="curate" ${off}>Curate my day</button><button class="btn" data-act="regen" ${off}>Use built-in recipes</button>`}</div>
+      ${!ai && !busy && !NO_AI ? '<p class="dim small">AI is off until you add an API key, so both buttons use built-in recipes for now.</p>' : ''}${notesHtml()}`;
     }
     const t = E.dayTotals(S.plan); const low = s.protein && t.protein < s.protein * 0.95;
     return `<p class="dim" style="margin:0">${date}</p>
@@ -142,7 +143,7 @@ const VIEWS = {
     ${busy ? busyHtml() : `<div class="scale" aria-hidden="true">${S.plan.meals.map((m) => `<i class="${colour(m)}" style="flex:${Math.round(E.totals(m.items).kcal)}"></i>`).join('')}</div>`}
     ${notesHtml()}
     ${S.plan.meals.map(mealHtml).join('')}
-    <div class="row" style="margin-top:18px"><button class="btn primary" data-act="curate" ${off}>Curate my day</button><button class="btn" data-act="regen" ${off}>Regenerate day</button></div>
+    <div class="row" style="margin-top:18px">${NO_AI ? '' : `<button class="btn primary" data-act="curate" ${off}>Curate my day</button>`}<button class="btn" data-act="regen" ${off}>Regenerate day</button></div>
     ${chatHtml()}`;
   },
   shopping() {
@@ -174,7 +175,7 @@ const VIEWS = {
     <div class="group">${terms('hate', 'Foods I hate', 'e.g. mushrooms')}<p class="dim small">Never used, even inside sauces and stock. For an exception, write “jam (except chilli jam)”.</p></div>
     <div class="group"><h2>Allergies</h2><div class="chips">${Object.values(E.ALLERGENS).map(([l]) => `<button class="chip ${s.allergies.includes(l) ? 'on' : ''}" data-act="allergy" data-l="${l}" aria-pressed="${s.allergies.includes(l)}">${l}</button>`).join('')}</div>${terms('allergies', 'Something else', 'e.g. kiwi')}
     <p class="dim small">Ingredients vary by brand, so always check the label. This app can't guarantee a meal is free from an allergen.</p></div>
-    ${unknown.length ? `<p class="dim small">Not in the food database: ${unknown.map((u) => esc(u)).join(', ')}. The AI is still told to avoid ${unknown.length > 1 ? 'them' : 'it'}, and any recipe mentioning ${unknown.length > 1 ? 'them' : 'it'} is rejected.</p>` : ''}
+    ${unknown.length ? `<p class="dim small">Not in the food database: ${unknown.map((u) => esc(u)).join(', ')}. ${NO_AI ? 'Any' : `The AI is still told to avoid ${unknown.length > 1 ? 'them' : 'it'}, and any`} recipe mentioning ${unknown.length > 1 ? 'them' : 'it'} is rejected.</p>` : ''}
     <p class="dim small">Calories come from USDA and UK CoFID data for raw, dry or ready-to-eat weights, as shown on each ingredient. This is a planning tool, not medical advice.</p>
     <button class="btn" data-act="reset">Reset settings to my defaults</button>`;
   },
@@ -232,7 +233,7 @@ const ACTIONS = {
   allergy: (b) => { const l = b.dataset.l; S.settings.allergies = S.settings.allergies.includes(l) ? S.settings.allergies.filter((x) => x !== l) : [...S.settings.allergies, l]; applySettings(); render(); },
   'add-meal': () => { const m = S.settings.meals; const used = m.map((x) => x.time); const time = ['15:30', '20:30', '10:45', '12:30', '18:30', '21:45', '08:00'].find((t) => !used.includes(t)); const share = 100 / (m.length + 1); changeMeals([...m.map((x) => ({ ...x, share: x.share * (1 - share / 100) })), { time, share }]); },
   'del-meal': (b) => changeMeals(S.settings.meals.filter((_, i) => i !== +b.dataset.i)), even: () => changeMeals(S.settings.meals.map((m) => ({ ...m, share: 1 }))),
-  reset: () => { if (confirm('Reset all settings? Ratings and saved meals stay.')) { S.settings = E.cleanSettings(E.DEFAULTS); applySettings(); render(); } },
+  reset: (b) => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to reset'; } else { S.settings = E.cleanSettings(E.DEFAULTS); applySettings(); render(); } },
 };
 document.addEventListener('click', (e) => {
   const t = e.target.closest('#tabs button'); if (t) { tab = t.dataset.tab; render(); scrollTo(0, 0); return; }
@@ -264,4 +265,4 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && !b
 newDay();
 if (S.plan) messages.warnings = [...E.warningsFor(S.settings), ...E.proteinWarning(S.plan, S.settings)];
 render();
-fetch('/api/status').then((r) => r.json()).then((r) => { ai = !!r.ai; if (!busy && tab === 'today') render(); }).catch(() => {});
+if (!NO_AI) fetch('/api/status').then((r) => r.json()).then((r) => { ai = !!r.ai; if (!busy && tab === 'today') render(); }).catch(() => {});

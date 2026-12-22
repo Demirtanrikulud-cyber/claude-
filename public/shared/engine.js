@@ -377,7 +377,7 @@ export function explain(slot, c, settings) {
   const label = `your ${slot.time} meal (${Math.round(slot.kcalTarget)} kcal)`;
   if (!c.count.allowed) {
     const why = [...new Set(c.banned.values())].slice(0, 4).join('; ');
-    return { reason: `Every built-in ${slot.kind} recipe contains something you exclude (${why}).`, suggest: 'Remove one dislike you can live with, or ask the AI for an idea. Never remove a real allergy.' };
+    return { reason: `Every built-in ${slot.kind} recipe contains something you exclude (${why}).`, suggest: 'Remove one dislike you can live with. Never remove a real allergy.' };
   }
   if (!c.count.inTime) return { reason: `Nothing that suits you can be cooked in ${settings.maxMinutes} minutes for ${label}.`, suggest: `Raise the maximum cooking time to at least ${c.fastest} minutes.` };
   if (!c.count.filtered) return { reason: `No built-in recipe matches that request for ${label}.`, suggest: 'Try a broader request.' };
@@ -584,7 +584,7 @@ export function localChat(msg, plan, settings, ctx = {}) {
   } else {
     const tags = [...new Set(RECIPES.flatMap((r) => r.tags))].filter((t) => has(m, t));
     const foods = FOODS.filter((f) => f.aka.some((a) => has(m, a)));
-    if (!tags.length && !foods.length) return { ok: false, reply: 'The AI isn\'t available, so I can only handle simple requests such as "something spicy", "make lunch bigger" or "I only have chicken and rice".' };
+    if (!tags.length && !foods.length) return { ok: false, reply: 'I didn\'t get that. Without AI I can handle simple requests such as "something spicy", "make lunch bigger" or "I only have chicken and rice".' };
     filter = (r) => tags.every((t) => r.tags.includes(t)) && (!foods.length || r.items.some((i) => foods.some((f) => f.id === i.id)));
     label = [...tags, ...new Set(foods.map((f) => f.aka.at(-1)))].join(', '); if (!slots.length) slots = [plan.meals.at(-1).slot];
   }
