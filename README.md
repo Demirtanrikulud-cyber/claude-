@@ -15,7 +15,7 @@ Without a key the app still works, using built-in recipes. Only run it on a netw
 
 ## Version without AI
 
-`npm run build:no-ai` makes `dist/no-ai/`: the same app with the AI parts switched off. It needs no key and no server of its own, so any static web host can serve it.
+`npm run build:no-ai` makes `docs/`: the same app with the AI parts switched off. It needs no key or server, installs to a phone home screen and works offline. GitHub Pages can serve it from the `docs` folder.
 
 ## Tests
 
